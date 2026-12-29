@@ -56,3 +56,7 @@ evidencias/capturas/*.zip
 Thumbs.db
 *.swp
 *~
+
+# KiCad — backups automáticos del MCP
+hardware/.mcp-backups/
+*.kicad_prl

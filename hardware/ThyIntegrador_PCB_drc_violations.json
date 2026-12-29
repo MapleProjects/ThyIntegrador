@@ -1,0 +1,13 @@
+{
+  "board": "/home/maple/Escritorio/Universidad/ThyIntegrador/hardware/ThyIntegrador_PCB.kicad_pcb",
+  "timestamp": "2026-12-29T14:20:59",
+  "total_violations": 0,
+  "violation_counts": {},
+  "severity_counts": {
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  },
+  "category_counts": {},
+  "violations": []
+}
