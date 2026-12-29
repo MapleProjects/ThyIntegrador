@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Proforma PRO-2026-002 · Electrónica</title>
+<style>
+@page { size: A4; margin: 14mm 15mm 15mm 15mm; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+  font-size: 9.2pt; line-height: 1.45; color: #1a1f26; background:#fff;
+}
+.page { max-width: 180mm; margin: 0 auto; }
+
+.hdr { display:flex; justify-content:space-between; align-items:flex-start;
+  border-bottom: 2.5px solid #1a2b3c; padding-bottom: 11px; margin-bottom: 16px; }
+.hdr-l h1 { font-size: 16pt; font-weight: 700; letter-spacing:-.4px; color:#1a2b3c; }
+.hdr-l .sub { font-size: 8.6pt; color:#5a6b7c; margin-top: 3px; letter-spacing:.3px; }
+.hdr-r { text-align:right; }
+.hdr-r .doc { font-size: 8pt; letter-spacing:1.4px; text-transform:uppercase; color:#5a6b7c; font-weight:600; }
+.hdr-r .num { font-size: 13pt; font-weight:700; color:#1a2b3c; margin-top:2px; font-variant-numeric:tabular-nums; }
+.hdr-r .date { font-size: 8.4pt; color:#5a6b7c; margin-top:4px; }
+
+.meta { display:grid; grid-template-columns: 1fr 1fr; border:1px solid #d4dae1;
+  border-radius: 4px; overflow:hidden; margin-bottom: 16px; }
+.meta > div { padding: 7px 11px; border-bottom:1px solid #e6eaee; }
+.meta > div:nth-child(odd) { border-right:1px solid #e6eaee; background:#fafbfc; }
+.meta > div:nth-last-child(-n+2) { border-bottom:none; }
+.meta .k { font-size: 7.4pt; letter-spacing:.9px; text-transform:uppercase; color:#7a8a99; font-weight:600; }
+.meta .v { font-size: 9pt; color:#1a1f26; margin-top:2px; font-weight:500; }
+
+h2 { font-size: 10.2pt; font-weight:700; color:#1a2b3c; margin: 15px 0 7px;
+  padding-bottom: 5px; border-bottom: 1px solid #d4dae1; letter-spacing:.2px; }
+h2 .n { color:#8a9aa9; font-weight:600; margin-right:6px; font-variant-numeric:tabular-nums; }
+p { margin-bottom: 7px; text-align: justify; }
+.lead { color:#3a4a5a; }
+
+table { width:100%; border-collapse: collapse; margin: 7px 0 11px; font-size: 8.6pt; }
+thead th { background:#1a2b3c; color:#fff; text-align:left; padding: 6px 8px;
+  font-size: 7.5pt; letter-spacing:.7px; text-transform:uppercase; font-weight:600; }
+thead th.r { text-align:right; }
+thead th.c { text-align:center; }
+tbody td { padding: 4.5px 8px; border-bottom: 1px solid #e6eaee; vertical-align: top; }
+tbody tr { page-break-inside: avoid; }
+thead { display: table-header-group; }
+tbody tr:nth-child(even) { background:#fafbfc; }
+tbody td.r { text-align:right; font-variant-numeric: tabular-nums; }
+tbody td.c { text-align:center; }
+tfoot td { padding: 7px 8px; font-weight:700; border-top: 2px solid #1a2b3c; background:#f0f3f6; }
+tfoot td.r { text-align:right; font-variant-numeric: tabular-nums; }
+.grp td { background:#eef2f6 !important; font-weight:700; font-size:8.2pt;
+  color:#1a2b3c; letter-spacing:.3px; }
+
+.box { border-left: 3px solid #1a2b3c; background:#f6f8fa; padding: 8px 12px; margin: 8px 0; }
+.box.warn { border-left-color:#b8860b; background:#fdf9ee; }
+.box .t { font-size: 8.5pt; font-weight:700; color:#1a2b3c; margin-bottom:4px; letter-spacing:.2px; }
+.box.warn .t { color:#8a6508; }
+.box p { margin-bottom:3px; font-size:8.4pt; }
+.box ul { margin: 4px 0 0 16px; font-size:8.4pt; }
+.box li { margin-bottom: 2px; }
+
+ul.plain { margin: 5px 0 9px 17px; }
+ul.plain li { margin-bottom: 3px; font-size:8.5pt; }
+
+.total-box { border:2px solid #1a2b3c; border-radius:5px; padding: 12px 16px;
+  margin: 12px 0; display:flex; justify-content:space-between; align-items:center; }
+.total-box .l { font-size: 9pt; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:#1a2b3c; }
+.total-box .l small { display:block; font-size:7.6pt; font-weight:400; letter-spacing:0; text-transform:none; color:#7a8a99; margin-top:2px; }
+.total-box .v { font-size: 22pt; font-weight:700; color:#1a2b3c; font-variant-numeric:tabular-nums; }
+
+.sig { display:grid; grid-template-columns:1fr 1fr; gap: 40px; margin-top: 20px; }
+.sig .line { border-top:1px solid #1a2b3c; padding-top:5px; margin-top:26px; }
+.sig .nm { font-size:8.6pt; font-weight:600; }
+.sig .rl { font-size:7.6pt; color:#7a8a99; }
+
+.foot { margin-top: 14px; padding-top: 8px; border-top:1px solid #d4dae1;
+  font-size: 7.5pt; color:#8a9aa9; text-align:center; }
+.keep { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hdr">
+  <div class="hdr-l">
+    <h1>PROFORMA DE SERVICIOS TÉCNICOS</h1>
+    <div class="sub">Componente de electrónica · Diseño, fabricación y montaje de placa</div>
+  </div>
+  <div class="hdr-r">
+    <div class="doc">Proforma N.°</div>
+    <div class="num">PRO-2026-002</div>
+    <div class="date">29 de diciembre de 2026</div>
+  </div>
+</div>
+
+<div class="meta">
+  <div><div class="k">Materias del proyecto</div><div class="v">Electrónica I · Seguridad Informática</div></div>
+  <div><div class="k">Alcance de esta proforma</div><div class="v">Componente de electrónica únicamente</div></div>
+  <div><div class="k">Inicio del trabajo</div><div class="v">Miércoles 30 de diciembre de 2026</div></div>
+  <div><div class="k">Fecha de entrega</div><div class="v">Lunes 4 de enero de 2027, por la mañana</div></div>
+  <div><div class="k">Validez de la oferta</div><div class="v">3 días calendario (hasta el 1 de enero de 2027)</div></div>
+  <div><div class="k">Moneda</div><div class="v">Dólar estadounidense (USD)</div></div>
+</div>
+
+<h2><span class="n">1.</span> Alcance de esta proforma</h2>
+<p class="lead">Esta proforma cubre <strong>únicamente el componente de electrónica</strong> del proyecto: el firmware del microcontrolador, el diseño de la placa de circuito impreso, su fabricación física y la soldadura y montaje de los componentes.</p>
+<p>No incluye la aplicación de software, la base de datos, la configuración de servidores ni el informe técnico completo. Esos conceptos forman parte de la proforma del proyecto completo y se cotizan por separado.</p>
+
+<h2><span class="n">2.</span> Trabajo incluido</h2>
+
+<table>
+  <thead>
+    <tr><th style="width:6%" class="c">#</th><th style="width:56%">Entregable</th><th style="width:12%" class="r">Horas</th><th style="width:26%">Modalidad</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="c">1</td><td>Firmware del microcontrolador: control proporcional por PWM del ventilador, señalización LED RGB de cuatro estados, watchdog y verificación de integridad de trama</td><td class="r">10</td><td>Remoto</td></tr>
+    <tr><td class="c">2</td><td>Diseño de la placa: esquemático formal, ruteo de pistas y verificación de reglas de diseño en KiCad</td><td class="r">10</td><td>Remoto</td></tr>
+    <tr><td class="c">3</td><td>Fabricación física de la placa de circuito impreso</td><td class="r">12</td><td>Presencial</td></tr>
+    <tr><td class="c">4</td><td>Soldadura y montaje de componentes</td><td class="r">8</td><td>Presencial</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2">TOTAL — 40 horas de trabajo técnico</td><td class="r">40</td><td></td></tr>
+  </tfoot>
+</table>
+
+<h2><span class="n">3.</span> Precio</h2>
+<p>El componente de electrónica representa el <strong>47,1 %</strong> de las 85 horas del proyecto completo. Aplicando esa proporción sobre el precio cerrado del proyecto, el valor de esta parte es:</p>
+
+<div class="total-box">
+  <div class="l">Precio del componente de electrónica<small>40 horas de trabajo técnico · no incluye materiales</small></div>
+  <div class="v">$70,59</div>
+</div>
+
+<table class="keep" style="page-break-after:avoid">
+  <thead><tr><th style="width:52%">Concepto</th><th style="width:16%" class="r">Horas</th><th style="width:16%" class="r">Peso</th><th style="width:16%" class="r">Valor USD</th></tr></thead>
+  <tbody>
+    <tr><td>Firmware del microcontrolador</td><td class="r">10</td><td class="r">11,8 %</td><td class="r">17,65</td></tr>
+    <tr><td>Diseño de la placa en KiCad</td><td class="r">10</td><td class="r">11,8 %</td><td class="r">17,65</td></tr>
+    <tr><td>Fabricación física de la placa</td><td class="r">12</td><td class="r">14,1 %</td><td class="r">21,18</td></tr>
+    <tr><td>Soldadura y montaje</td><td class="r">8</td><td class="r">9,4 %</td><td class="r">14,12</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td>TOTAL</td><td class="r">40</td><td class="r">47,1 %</td><td class="r">70,59</td></tr>
+  </tfoot>
+</table>
+
+<div class="box keep">
+  <div class="t">Forma de pago</div>
+  <p>USD 35,30 al aceptar la proforma y USD 35,29 contra entrega del prototipo. Sin anticipo no se inicia el trabajo.</p>
+</div>
+
+<h2><span class="n">4.</span> Materiales</h2>
+<p>Los materiales <strong>no están incluidos</strong> en el precio y los provee el cliente. La siguiente lista es la compra necesaria para ejecutar el trabajo:</p>
+
+<table class="keep">
+  <thead><tr><th style="width:56%">Componente</th><th style="width:12%" class="c">Cant.</th><th style="width:16%" class="r">USD unit.</th><th style="width:16%" class="r">USD total</th></tr></thead>
+  <tbody>
+    <tr><td>MOSFET IRLZ44N (etapa de potencia)</td><td class="c">1</td><td class="r">1,50</td><td class="r">1,50</td></tr>
+    <tr><td>Diodo 1N4007 (protección)</td><td class="c">2</td><td class="r">0,10</td><td class="r">0,20</td></tr>
+    <tr><td>LED RGB cátodo común 5 mm</td><td class="c">1</td><td class="r">0,50</td><td class="r">0,50</td></tr>
+    <tr><td>Resistencia 220 Ω 1/4 W</td><td class="c">4</td><td class="r">0,05</td><td class="r">0,20</td></tr>
+    <tr><td>Resistencia 10 kΩ 1/4 W</td><td class="c">2</td><td class="r">0,05</td><td class="r">0,10</td></tr>
+    <tr><td>Ventilador DC 5 V o 12 V</td><td class="c">1</td><td class="r">4,00</td><td class="r">4,00</td></tr>
+    <tr><td>Placa virgen para circuito impreso 10×15 cm</td><td class="c">1</td><td class="r">2,50</td><td class="r">2,50</td></tr>
+    <tr><td>Ácido férrico o persulfato</td><td class="c">1</td><td class="r">3,00</td><td class="r">3,00</td></tr>
+    <tr><td>Estaño, flux y malla desoldadora</td><td class="c">1</td><td class="r">4,00</td><td class="r">4,00</td></tr>
+    <tr><td>Terminales y headers</td><td class="c">—</td><td class="r">2,00</td><td class="r">2,00</td></tr>
+    <tr><td>Borne de alimentación</td><td class="c">1</td><td class="r">1,50</td><td class="r">1,50</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="3">TOTAL MATERIALES</td><td class="r">19,50</td></tr>
+  </tfoot>
+</table>
+
+<div class="box warn">
+  <div class="t">Componentes que ya se tienen</div>
+  <p>El microcontrolador, el lector RFID, el sensor de temperatura y humedad, el servomotor y la placa de pruebas ya están en poder del cliente y no se cobran ni se incluyen en la lista anterior.</p>
+</div>
+
+<h2><span class="n">5.</span> Exclusiones</h2>
+<p>Los siguientes conceptos <strong>no forman parte de esta oferta</strong>:</p>
+<ul class="plain">
+  <li><strong>Maqueta, carcasa o estructura física del prototipo.</strong> La consigue o la fabrica el cliente por su cuenta. El servicio cubre únicamente la placa de circuito impreso y su montaje electrónico.</li>
+  <li><strong>Materiales y componentes electrónicos.</strong> Se detallan en la sección 4 y los provee el cliente.</li>
+  <li><strong>Aplicación de software, base de datos y servidores.</strong> Forman parte de la proforma del proyecto completo.</li>
+  <li><strong>Informe técnico completo y matriz de pruebas.</strong> Se cotizan dentro del bloque de documentación del proyecto completo.</li>
+  <li><strong>Trámites académicos.</strong> La presentación y la defensa son responsabilidad del cliente.</li>
+  <li><strong>Cambios de alcance posteriores a la firma.</strong> Se cotizan por separado.</li>
+</ul>
+
+<h2><span class="n">6.</span> Condiciones</h2>
+<table class="keep">
+  <thead><tr><th style="width:26%">Concepto</th><th>Condición</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Precio</strong></td><td>USD 70,59 cerrado por el componente de electrónica. No incluye materiales.</td></tr>
+    <tr><td><strong>Forma de pago</strong></td><td>USD 35,30 al aceptar la proforma y USD 35,29 contra entrega del prototipo.</td></tr>
+    <tr><td><strong>Inicio</strong></td><td>Miércoles 30 de diciembre de 2026, contra confirmación del anticipo y entrega de los materiales.</td></tr>
+    <tr><td><strong>Plazo de entrega</strong></td><td>Lunes 4 de enero de 2027, por la mañana.</td></tr>
+    <tr><td><strong>Revisiones incluidas</strong></td><td>Dos rondas de ajustes sin costo sobre lo entregado. Cambios de alcance se cotizan aparte.</td></tr>
+    <tr><td><strong>Garantía</strong></td><td>15 días calendario sobre defectos de funcionamiento del firmware y de la placa entregada. No cubre daños por mal uso ni componentes quemados.</td></tr>
+    <tr><td><strong>Propiedad del código</strong></td><td>El firmware se entrega al cliente al completarse el pago total.</td></tr>
+    <tr><td><strong>Validez de la oferta</strong></td><td>3 días calendario desde la emisión, por la urgencia de la fecha de entrega.</td></tr>
+  </tbody>
+</table>
+
+<div class="box warn">
+  <div class="t">Condición sobre el plazo</div>
+  <p>El trabajo comienza el <strong>miércoles 30 de diciembre</strong> y se entrega el <strong>lunes 4 de enero por la mañana</strong>: cinco días completos más la mañana del lunes. Las 40 horas de trabajo equivalen a ocho horas diarias sin margen amplio para imprevistos.</p>
+  <p>Si los componentes no están disponibles el primer día de trabajo, el firmware no se puede probar contra el hardware real y la entrega se degrada a código sin validación física.</p>
+</div>
+
+<h2><span class="n">7.</span> Resumen</h2>
+<table class="keep">
+  <thead><tr><th>Concepto</th><th class="r" style="width:24%">Valor</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Precio del componente de electrónica</strong></td><td class="r"><strong>USD 70,59</strong></td></tr>
+    <tr><td>Anticipo a la firma</td><td class="r">USD 35,30</td></tr>
+    <tr><td>Saldo contra entrega</td><td class="r">USD 35,29</td></tr>
+    <tr><td>Materiales (los provee el cliente)</td><td class="r">USD 19,50</td></tr>
+    <tr><td>Horas de trabajo incluidas</td><td class="r">40 h</td></tr>
+    <tr><td>Inicio del trabajo</td><td class="r">30 de diciembre de 2026</td></tr>
+    <tr><td>Fecha de entrega</td><td class="r">4 de enero de 2027, a. m.</td></tr>
+  </tbody>
+</table>
+
+<div class="sig keep">
+  <div>
+    <div class="line"></div>
+    <div class="nm">Prestador del servicio</div>
+    <div class="rl">Firma y fecha de aceptación</div>
+  </div>
+  <div>
+    <div class="line"></div>
+    <div class="nm">Cliente</div>
+    <div class="rl">Firma y fecha de aceptación</div>
+  </div>
+</div>
+
+<div class="foot">
+  Proforma PRO-2026-002 · Emitida el 29 de diciembre de 2026 · Válida hasta el 1 de enero de 2027<br>
+  Inicio 30 dic 2026 · Entrega 4 ene 2027 a. m. · Componente de electrónica del proyecto
+</div>
+
+</div>
+</body>
+</html>
