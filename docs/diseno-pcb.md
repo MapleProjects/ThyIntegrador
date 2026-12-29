@@ -200,3 +200,44 @@ kicad-cli pcb export drill --output gerbers/ ThyIntegrador_PCB.kicad_pcb
 kicad-cli pcb export svg --layers F.Cu,Edge.Cuts,F.Silkscreen \
   --output preview.svg ThyIntegrador_PCB.kicad_pcb
 ```
+
+---
+
+## 10. Modelo 3D
+
+Renderizado con `kicad-cli pcb render` (KiCad 10.0.9):
+
+```bash
+# Vista superior
+kicad-cli pcb render --output render-3d-superior.png \
+  --width 1400 --height 1000 --side top --quality high \
+  --background transparent --perspective ThyIntegrador_PCB.kicad_pcb
+
+# Vista isometrica
+kicad-cli pcb render --output render-3d-isometrica.png \
+  --width 1400 --height 1000 --side top --quality high \
+  --background transparent --perspective --rotate "-30,0,25" --zoom 1.1 \
+  ThyIntegrador_PCB.kicad_pcb
+```
+
+Archivos: `hardware/render-3d-superior.png` y `hardware/render-3d-isometrica.png`.
+
+---
+
+## 11. Intento de version de entrega (no completado)
+
+Se intento ampliar la placa a 90 x 60 mm con 13 componentes: conectores para MEGA (J1, 10 pines), RC522 (J2, 8 pines), DHT11 (J3, 4 pines), servo (J4, 3 pines), bornera de alimentacion (J5, 2 pines) y LED RGB de 4 pines con sus tres resistencias limitadoras.
+
+**Resultado: 313 violaciones de DRC.** El ruteo automatico con Freerouting no respeta las reglas de KiCad porque el archivo DSN no transporta las restricciones de clearance del proyecto.
+
+| Intento | Componentes | Violaciones |
+|---|---|---|
+| Ruteo manual por script | 13 | 322 |
+| Freerouting 2.6.0 | 13 | 313 |
+| **Version actual** | **6** | **0** |
+
+**Causa raiz:** con 13 componentes y 44 pads, el ruteo ortogonal por canales fijos produce cruces inevitables. Freerouting tampoco lo resuelve porque recibe el DSN sin las reglas de clearance y rutea con sus propios valores por defecto.
+
+**Para completarla hace falta:** rutear a mano en la GUI de KiCad, o pasarle a Freerouting un archivo `.rules` con las restricciones del proyecto. El archivo de trabajo quedo en `/tmp/board_entrega_wip.kicad_pcb`.
+
+**Leccion:** el ruteo automatico sirve para placas simples de 2 capas con plano de tierra en la cara inferior. En una placa de una sola cara con muchos conectores, el ruteo manual es mas rapido que pelear con el autorouter.
