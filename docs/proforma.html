@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <title>Proforma PRO-2026-001 · Proyecto Integrador</title>
 <style>
-@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+@page { size: A4; margin: 11mm 13mm 12mm 13mm; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
   font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
-  font-size: 9.4pt; line-height: 1.5; color: #1a1f26; background:#fff;
+  font-size: 8.9pt; line-height: 1.38; color: #1a1f26; background:#fff;
 }
 .page { max-width: 180mm; margin: 0 auto; }
 
@@ -24,26 +24,26 @@ body {
 
 /* meta grid */
 .meta { display:grid; grid-template-columns: 1fr 1fr; gap: 0; border:1px solid #d4dae1;
-  border-radius: 4px; overflow:hidden; margin-bottom: 20px; }
-.meta > div { padding: 7px 11px; border-bottom:1px solid #e6eaee; }
+  border-radius: 4px; overflow:hidden; margin-bottom: 14px; }
+.meta > div { padding: 5px 9px; border-bottom:1px solid #e6eaee; }
 .meta > div:nth-child(odd) { border-right:1px solid #e6eaee; background:#fafbfc; }
 .meta > div:nth-last-child(-n+2) { border-bottom:none; }
 .meta .k { font-size: 7.4pt; letter-spacing:.9px; text-transform:uppercase; color:#7a8a99; font-weight:600; }
-.meta .v { font-size: 9.2pt; color:#1a1f26; margin-top:2px; font-weight:500; }
+.meta .v { font-size: 8.8pt; color:#1a1f26; margin-top:2px; font-weight:500; }
 
 /* sections */
-h2 { font-size: 10.5pt; font-weight:700; color:#1a2b3c; margin: 14px 0 7px;
+h2 { font-size: 10pt; font-weight:700; color:#1a2b3c; margin: 10px 0 5px;
   padding-bottom: 5px; border-bottom: 1px solid #d4dae1; letter-spacing:.2px; }
 h2 .n { color:#8a9aa9; font-weight:600; margin-right:6px; font-variant-numeric:tabular-nums; }
-p { margin-bottom: 7px; text-align: justify; }
+p { margin-bottom: 6px; text-align: justify; }
 .lead { color:#3a4a5a; }
 
 /* tables */
 table { width:100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 8.8pt; }
-thead th { background:#1a2b3c; color:#fff; text-align:left; padding: 6px 8px;
+thead th { background:#1a2b3c; color:#fff; text-align:left; padding: 5px 7px;
   font-size: 7.6pt; letter-spacing:.7px; text-transform:uppercase; font-weight:600; }
 thead th.r { text-align:right; }
-tbody td { padding: 4.5px 8px; border-bottom: 1px solid #e6eaee; vertical-align: top; font-size:8.5pt; }
+tbody td { padding: 3.2px 6px; border-bottom: 1px solid #e6eaee; vertical-align: top; font-size:8.1pt; }
 tbody tr { page-break-inside: avoid; }
 thead { display: table-header-group; }
 tbody tr:nth-child(even) { background:#fafbfc; }
@@ -55,28 +55,28 @@ tfoot td.r { text-align:right; font-variant-numeric: tabular-nums; }
   color:#1a2b3c; letter-spacing:.3px; }
 
 /* boxes */
-.box { border-left: 3px solid #1a2b3c; background:#f6f8fa; padding: 10px 14px; margin: 10px 0; }
+.box { border-left: 3px solid #1a2b3c; background:#f6f8fa; padding: 7px 11px; margin: 7px 0; }
 .box.warn { border-left-color:#b8860b; background:#fdf9ee; }
 .box.stop { border-left-color:#a33; background:#fdf3f3; }
 .box .t { font-size: 8.6pt; font-weight:700; color:#1a2b3c; margin-bottom:4px; letter-spacing:.2px; }
 .box.warn .t { color:#8a6508; }
 .box.stop .t { color:#8a2020; }
-.box p { margin-bottom:4px; font-size:8.8pt; }
+.box p { margin-bottom:2px; font-size:8.3pt; }
 .box ul { margin: 4px 0 0 16px; font-size:8.8pt; }
 .box li { margin-bottom: 3px; }
 
-ul.plain { margin: 6px 0 10px 18px; }
-ul.plain li { margin-bottom: 4px; }
+ul.plain { margin: 5px 0 8px 17px; }
+ul.plain li { margin-bottom: 2px; font-size:8.3pt; }
 
 /* scenario cards */
-.scen { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
-.scard { border:1px solid #d4dae1; border-radius:5px; overflow:hidden; }
+.scen { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 9px 0; page-break-inside: avoid; }
+.scard { border:1px solid #d4dae1; border-radius:5px; overflow:hidden; page-break-inside: avoid; }
 .scard .sh { padding: 9px 12px; background:#1a2b3c; color:#fff; }
 .scard.alt .sh { background:#5a6b7c; }
 .scard .sh .tag { font-size:7.2pt; letter-spacing:1px; text-transform:uppercase; opacity:.75; }
 .scard .sh .nm { font-size:10pt; font-weight:700; margin-top:1px; }
-.scard .sb { padding: 11px 12px; }
-.scard .row { display:flex; justify-content:space-between; padding: 4px 0;
+.scard .sb { padding: 8px 10px; }
+.scard .row { display:flex; justify-content:space-between; padding: 2.5px 0;
   border-bottom:1px dotted #dde3e9; font-size:8.6pt; }
 .scard .row:last-child { border-bottom:none; }
 .scard .row .l { color:#5a6b7c; }
@@ -84,18 +84,20 @@ ul.plain li { margin-bottom: 4px; }
 .scard .tot { margin-top:8px; padding-top:8px; border-top:2px solid #1a2b3c;
   display:flex; justify-content:space-between; align-items:baseline; }
 .scard .tot .l { font-size:8.4pt; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:#1a2b3c; }
-.scard .tot .v { font-size:15pt; font-weight:700; color:#1a2b3c; font-variant-numeric:tabular-nums; }
+.scard .tot .v { font-size:14pt; font-weight:700; color:#1a2b3c; font-variant-numeric:tabular-nums; }
 
 /* signature */
-.sig { display:grid; grid-template-columns:1fr 1fr; gap: 40px; margin-top: 22px; }
-.sig .line { border-top:1px solid #1a2b3c; padding-top:6px; margin-top:30px; }
+.sig { display:grid; grid-template-columns:1fr 1fr; gap: 40px; margin-top: 12px; }
+.sig .line { border-top:1px solid #1a2b3c; padding-top:4px; margin-top:20px; }
 .sig .nm { font-size:8.8pt; font-weight:600; }
 .sig .rl { font-size:7.8pt; color:#7a8a99; }
 
-.foot { margin-top: 14px; padding-top: 8px; border-top:1px solid #d4dae1;
+.foot { margin-top: 10px; padding-top: 6px; border-top:1px solid #d4dae1;
   font-size: 7.6pt; color:#8a9aa9; text-align:center; }
 
 .pb { page-break-before: always; }
+.keep { page-break-inside: avoid; }
+ul.plain.keep { page-break-inside: avoid; }
 .nobreak { page-break-inside: avoid; }
 </style>
 </head>
@@ -128,29 +130,34 @@ ul.plain li { margin-bottom: 4px; }
 <!-- ============ 1. ANTECEDENTES ============ -->
 <h2><span class="n">1.</span> Antecedentes y alcance solicitado</h2>
 <p class="lead">El cliente solicita apoyo técnico para el Proyecto Integrador de las asignaturas Electrónica I y Seguridad Informática, consistente en un prototipo funcional de Data Center inteligente con monitoreo ambiental, control de acceso electrónico y mecanismos de seguridad informática.</p>
-<p>Se realizó una auditoría técnica del material entregado por el cliente (dos archivos comprimidos: <em>proyecto_seguridad.zip</em> y <em>elec_actu.zip</em>) y de la guía oficial del docente. El resultado de esa auditoría es la base de esta cotización.</p>
+<p>Se realizó una auditoría técnica del material entregado por el cliente (dos archivos comprimidos: <em>proyecto_seguridad.zip</em> y <em>elec_actu.zip</em>), de la guía oficial del docente y de la base de datos remota en producción. El resultado de esa auditoría es la base de esta cotización.</p>
+
+<div class="box">
+  <div class="t">Hallazgo relevante de la auditoría de base de datos</div>
+  <p>El esquema de la base de datos es <strong>sólido y está bien diseñado</strong>: 14 tablas con integridad referencial, índices correctos y soporte para autenticación de dos factores, sesiones y bloqueo de cuentas. Esto <strong>reduce el trabajo de diseño</strong> respecto a la estimación inicial.</p>
+  <p>Sin embargo, el esquema está <strong>desconectado del código</strong>: la aplicación solo utiliza 5 de las 14 tablas, y 9 tablas construidas están vacías. Además, el servidor presenta una configuración de seguridad deficiente que debe corregirse antes de la entrega.</p>
+</div>
 
 <!-- ============ 2. ESTADO ACTUAL ============ -->
 <h2><span class="n">2.</span> Estado actual verificado del proyecto</h2>
-<p>De los 323 requisitos que exige la guía, el cliente tiene implementados <strong>28</strong> y parcialmente cubiertos <strong>24</strong>. Los <strong>192 restantes no existen</strong>. El detalle:</p>
+<p>De los 323 requisitos que exige la guía, el cliente tiene implementados <strong>29</strong> y parcialmente cubiertos <strong>32</strong>. Los <strong>183 restantes no existen</strong>. El detalle:</p>
 
 <table>
   <thead>
-    <tr><th style="width:34%">Componente</th><th style="width:14%" class="c">Estado</th><th>Observación técnica</th></tr>
+    <tr><th style="width:30%">Componente</th><th style="width:12%" class="c">Estado</th><th>Observación técnica</th></tr>
   </thead>
   <tbody>
-    <tr><td>Base de datos en la nube</td><td class="c">Parcial</td><td>Existe y funciona, pero sin esquema normalizado entregado, sin roles granulares y con credenciales débiles expuestas.</td></tr>
+    <tr><td>Esquema de base de datos</td><td class="c">Funcional</td><td>14 tablas con 11 claves foráneas e índices correctos. Diseño sólido y normalizado. <strong>Reduce el trabajo de diseño.</strong></td></tr>
+    <tr><td>Integración código–base de datos</td><td class="c">Parcial</td><td>La aplicación usa solo 5 de las 14 tablas. Nueve tablas construidas están vacías y desconectadas.</td></tr>
+    <tr><td>Datos reales en la base</td><td class="c">No existe</td><td>Un solo usuario con el campo de contraseña en texto placeholder. Cero tarjetas, cero eventos, cero auditoría.</td></tr>
+    <tr><td>Seguridad del servidor de BD</td><td class="c">Crítico</td><td>El usuario de aplicación tiene control total del servidor con contraseña trivial y acceso desde cualquier origen.</td></tr>
     <tr><td>Sensor de temperatura</td><td class="c">Parcial</td><td>DHT11 en lugar del BME280 o DHT22 que exige la guía. Sin calibración ni filtrado.</td></tr>
     <tr><td>Lector RFID y servomotor</td><td class="c">Funcional</td><td>Opera correctamente. Falta la señalización LED RGB de cuatro estados.</td></tr>
     <tr><td>Control PWM del ventilador</td><td class="c">No existe</td><td>El firmware solo reporta temperatura; no actúa sobre el ventilador. Son 2,0 puntos de la rúbrica.</td></tr>
-    <tr><td>Autenticación 2FA (TOTP)</td><td class="c">No existe</td><td>Sin segundo factor. Son 2,5 puntos de la rúbrica.</td></tr>
-    <tr><td>Control de acceso por roles</td><td class="c">No existe</td><td>Rol fijo en el código, sin verificación de permisos.</td></tr>
-    <tr><td>Auditoría de eventos</td><td class="c">No existe</td><td>Sin registro estructurado. Son 2,5 puntos de la rúbrica.</td></tr>
-    <tr><td>SSH por llaves y firewall</td><td class="c">No existe</td><td>Sin configurar. Son 1,5 puntos de la rúbrica.</td></tr>
-    <tr><td>FreeRADIUS y 802.1X</td><td class="c">No existe</td><td>Sin instalar. Son 2,0 puntos de la rúbrica.</td></tr>
+    <tr><td>Autenticación 2FA y roles</td><td class="c">No existe</td><td>Sin segundo factor y con rol fijo en el código. Son 2,5 puntos de la rúbrica.</td></tr>
+    <tr><td>Auditoría de eventos</td><td class="c">No existe</td><td>La tabla existe pero el código no escribe en ella. Son 2,5 puntos de la rúbrica.</td></tr>
+    <tr><td>SSH, firewall y RADIUS</td><td class="c">No existe</td><td>Sin configurar. Son 3,5 puntos de la rúbrica entre ambos criterios.</td></tr>
     <tr><td>Replicación y contingencia</td><td class="c">No existe</td><td>Sin configurar. Son 3,0 puntos de la rúbrica, el criterio de mayor peso.</td></tr>
-    <tr><td>Diseño y fabricación de PCB</td><td class="c">No existe</td><td>Sin esquemático, sin ruteo, sin placa. Son 4,0 puntos de la rúbrica.</td></tr>
-    <tr><td>Matriz de 12 pruebas</td><td class="c">No existe</td><td>Ninguna prueba ejecutada con evidencia.</td></tr>
   </tbody>
 </table>
 
@@ -171,7 +178,8 @@ ul.plain li { margin-bottom: 4px; }
     <tr class="grp"><td colspan="5">A. Desarrollo de software</td></tr>
     <tr><td class="c">1</td><td>Firmware Arduino v2: control PWM proporcional a temperatura, LED RGB de cuatro estados, watchdog, verificación de integridad de trama y lectura serial no bloqueante</td><td class="r">10</td><td class="r">120,00</td><td class="c">Remoto</td></tr>
     <tr><td class="c">2</td><td>Aplicación Python: autenticación de dos factores TOTP, control de acceso por roles, política de bloqueo por intentos fallidos y registro estructurado de eventos</td><td class="r">14</td><td class="r">168,00</td><td class="c">Remoto</td></tr>
-    <tr><td class="c">3</td><td>Base de datos: esquema normalizado en tercera forma normal, permisos granulares por rol y tablas de FreeRADIUS</td><td class="r">6</td><td class="r">72,00</td><td class="c">Remoto</td></tr>
+    <tr><td class="c">3</td><td>Base de datos: volcado del esquema existente, permisos granulares por rol, tablas de FreeRADIUS y conexión de las 9 tablas que el código hoy ignora</td><td class="r">4</td><td class="r">48,00</td><td class="c">Remoto</td></tr>
+    <tr><td class="c">3b</td><td>Endurecimiento del servidor de base de datos: rotación de credenciales, usuario de aplicación con privilegios mínimos, desactivación de carga local de archivos y TLS obligatorio</td><td class="r">3</td><td class="r">36,00</td><td class="c">Remoto</td></tr>
 
     <tr class="grp"><td colspan="5">B. Hardware y placa de circuito impreso</td></tr>
     <tr><td class="c">4</td><td>Diseño de PCB: esquemático formal, ruteo de pistas y verificación de reglas de diseño en KiCad</td><td class="r">10</td><td class="r">120,00</td><td class="c">Remoto</td></tr>
@@ -186,16 +194,15 @@ ul.plain li { margin-bottom: 4px; }
     <tr><td class="c">9</td><td>Informe técnico con los ocho apartados que exige la guía</td><td class="r">6</td><td class="r">72,00</td><td class="c">Remoto</td></tr>
   </tbody>
   <tfoot>
-    <tr><td colspan="2">TOTAL — 84 horas de trabajo técnico</td><td class="r">84</td><td class="r">1.008,00</td><td></td></tr>
+    <tr><td colspan="2">TOTAL — 85 horas de trabajo técnico</td><td class="r">85</td><td class="r">1.020,00</td><td></td></tr>
   </tfoot>
 </table>
 
-<p style="font-size:8.6pt;color:#5a6b7c"><strong>Tarifa aplicada:</strong> USD 12,00 por hora de trabajo técnico especializado. Incluye diseño, desarrollo, pruebas y documentación. No incluye materiales ni servicios de terceros.</p>
+<p style="font-size:8.6pt;color:#5a6b7c;margin-top:-4px"><strong>Tarifa aplicada:</strong> USD 12,00 por hora de trabajo técnico especializado. Incluye diseño, desarrollo, pruebas y documentación. No incluye materiales ni servicios de terceros.</p>
 
 <!-- ============ 4. ESCENARIOS ============ -->
-<div class="pb"></div>
-<h2><span class="n">4.</span> Escenarios de contratación</h2>
-<p>El alcance completo son 84 horas de trabajo. Con seis días calendario hasta el lunes 4 de enero, eso equivale a catorce horas diarias sin margen para imprevistos, lo cual no es una promesa responsable. Se ofrecen dos escenarios:</p>
+<div class="keep"><h2><span class="n">4.</span> Escenarios de contratación</h2>
+<p>El alcance completo son 85 horas de trabajo. Con seis días calendario hasta el lunes 4 de enero, eso equivale a catorce horas diarias sin margen para imprevistos, lo cual no es una promesa responsable. Se ofrecen dos escenarios:</p></div>
 
 <div class="scen">
   <div class="scard">
@@ -204,12 +211,12 @@ ul.plain li { margin-bottom: 4px; }
       <div class="nm">Alcance completo</div>
     </div>
     <div class="sb">
-      <div class="row"><span class="l">Horas de trabajo</span><span class="v">84 h</span></div>
+      <div class="row"><span class="l">Horas de trabajo</span><span class="v">85 h</span></div>
       <div class="row"><span class="l">Entrega estimada</span><span class="v">12 de enero de 2027</span></div>
       <div class="row"><span class="l">Requisitos cubiertos</span><span class="v">~85 %</span></div>
       <div class="row"><span class="l">PCB incluida</span><span class="v">Sí</span></div>
       <div class="row"><span class="l">Riesgo de incumplimiento</span><span class="v">Bajo</span></div>
-      <div class="tot"><span class="l">Total</span><span class="v">$1.008</span></div>
+      <div class="tot"><span class="l">Total</span><span class="v">$1.020</span></div>
     </div>
   </div>
 
@@ -219,12 +226,12 @@ ul.plain li { margin-bottom: 4px; }
       <div class="nm">Entrega de emergencia</div>
     </div>
     <div class="sb">
-      <div class="row"><span class="l">Horas de trabajo</span><span class="v">46 h</span></div>
+      <div class="row"><span class="l">Horas de trabajo</span><span class="v">49 h</span></div>
       <div class="row"><span class="l">Entrega</span><span class="v">Lunes 4 de enero</span></div>
       <div class="row"><span class="l">Requisitos cubiertos</span><span class="v">~55 %</span></div>
       <div class="row"><span class="l">PCB incluida</span><span class="v">Solo diseño</span></div>
       <div class="row"><span class="l">Riesgo de incumplimiento</span><span class="v">Medio</span></div>
-      <div class="tot"><span class="l">Total</span><span class="v">$552</span></div>
+      <div class="tot"><span class="l">Total</span><span class="v">$588</span></div>
     </div>
   </div>
 </div>
@@ -242,10 +249,11 @@ ul.plain li { margin-bottom: 4px; }
     <tr><td class="c">3</td><td>Registro estructurado de eventos sin secretos</td><td class="r">4</td><td class="r">48,00</td><td class="c">2,5</td></tr>
     <tr><td class="c">4</td><td>Esquemático y ruteo de PCB en KiCad con verificación de reglas</td><td class="r">10</td><td class="r">120,00</td><td class="c">1,5</td></tr>
     <tr><td class="c">5</td><td>SSH por llaves, firewall y endurecimiento de base de datos</td><td class="r">4</td><td class="r">48,00</td><td class="c">1,5</td></tr>
+    <tr><td class="c">5b</td><td>Rotación de credenciales y usuario de aplicación con privilegios mínimos</td><td class="r">3</td><td class="r">36,00</td><td class="c">1,5</td></tr>
     <tr><td class="c">6</td><td>Fichas de prueba de los bloques ejecutados</td><td class="r">4</td><td class="r">48,00</td><td class="c">—</td></tr>
   </tbody>
   <tfoot>
-    <tr><td colspan="2">TOTAL ESCENARIO B</td><td class="r">46</td><td class="r">552,00</td><td class="c">15,0</td></tr>
+    <tr><td colspan="2">TOTAL ESCENARIO B</td><td class="r">49</td><td class="r">588,00</td><td class="c">15,0</td></tr>
   </tfoot>
 </table>
 
@@ -272,7 +280,7 @@ ul.plain li { margin-bottom: 4px; }
 </ul>
 
 <!-- ============ 6. CONDICIONES ============ -->
-<h2><span class="n">6.</span> Condiciones comerciales</h2>
+<div class="keep"><h2><span class="n">6.</span> Condiciones comerciales</h2>
 
 <table class="nobreak">
   <thead><tr><th style="width:26%">Concepto</th><th>Condición</th></tr></thead>
@@ -286,7 +294,13 @@ ul.plain li { margin-bottom: 4px; }
     <tr><td><strong>Confidencialidad</strong></td><td>El material del cliente no se comparte con terceros. El prestador no se responsabiliza por la exposición previa de credenciales ya detectada.</td></tr>
     <tr><td><strong>Validez de la oferta</strong></td><td>3 días calendario desde la emisión, por la urgencia de la fecha de entrega.</td></tr>
   </tbody>
-</table>
+</table></div>
+
+<div class="box warn">
+  <div class="t">Nota sobre la base de datos existente</div>
+  <p>El esquema actual ahorra aproximadamente 2 horas de diseño, pero obliga a invertir 3 horas en corregir la configuración de seguridad del servidor. El neto es 1 hora adicional respecto a la estimación inicial.</p>
+  <p>La corrección de la exposición actual de credenciales <strong>sí está incluida</strong> en ambos escenarios, porque sin ella el sistema no puede considerarse entregable.</p>
+</div>
 
 <div class="box">
   <div class="t">Nota sobre el plazo</div>
@@ -298,8 +312,8 @@ ul.plain li { margin-bottom: 4px; }
 <table class="nobreak">
   <thead><tr><th>Escenario</th><th class="r" style="width:14%">Horas</th><th class="r" style="width:18%">Valor total</th><th class="r" style="width:18%">Anticipo 50 %</th><th class="c" style="width:16%">Entrega</th></tr></thead>
   <tbody>
-    <tr><td><strong>A.</strong> Alcance completo</td><td class="r">84</td><td class="r"><strong>$1.008,00</strong></td><td class="r">$504,00</td><td class="c">12 ene 2027</td></tr>
-    <tr><td><strong>B.</strong> Entrega de emergencia</td><td class="r">46</td><td class="r"><strong>$552,00</strong></td><td class="r">$276,00</td><td class="c">4 ene 2027</td></tr>
+    <tr><td><strong>A.</strong> Alcance completo</td><td class="r">85</td><td class="r"><strong>$1.020,00</strong></td><td class="r">$510,00</td><td class="c">12 ene 2027</td></tr>
+    <tr><td><strong>B.</strong> Entrega de emergencia</td><td class="r">49</td><td class="r"><strong>$588,00</strong></td><td class="r">$294,00</td><td class="c">4 ene 2027</td></tr>
   </tbody>
 </table>
 
