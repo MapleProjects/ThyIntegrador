@@ -199,7 +199,61 @@ ul.plain.keep { page-break-inside: avoid; }
   </tfoot>
 </table>
 
-<p style="font-size:8.6pt;color:#5a6b7c;margin-top:-4px"><strong>Modalidad de cobro:</strong> precio único cerrado de <strong>USD 150,00</strong> por el alcance completo descrito. No se factura por hora ni por entregable individual. Incluye diseño, desarrollo, pruebas y documentación. No incluye materiales ni servicios de terceros.</p>
+<h2 style="margin-top:14px"><span class="n">3.1</span> Reparto del precio según el peso de cada bloque</h2>
+<p>El precio cerrado de USD 150,00 se distribuye de forma <strong>proporcional a las horas de trabajo</strong> de cada bloque. La tarifa implícita resultante es de USD 1,76 por hora. Esta tabla permite al cliente ver qué parte del precio corresponde a cada componente del proyecto y contratar por separado si lo prefiere.</p>
+
+<table class="keep">
+  <thead>
+    <tr><th style="width:6%" class="c">#</th><th style="width:46%">Bloque de trabajo</th><th style="width:10%" class="r">Horas</th><th style="width:10%" class="r">Peso</th><th style="width:14%" class="r">Valor USD</th></tr>
+  </thead>
+  <tbody>
+    <tr class="grp"><td colspan="5">A. Desarrollo de software</td></tr>
+    <tr><td class="c">1</td><td>Firmware Arduino v2</td><td class="r">10</td><td class="r">11,8 %</td><td class="r">17,65</td></tr>
+    <tr><td class="c">2</td><td>Aplicación Python (2FA, RBAC, logs)</td><td class="r">14</td><td class="r">16,5 %</td><td class="r">24,71</td></tr>
+    <tr><td class="c">3</td><td>Base de datos (esquema, permisos, RADIUS)</td><td class="r">4</td><td class="r">4,7 %</td><td class="r">7,06</td></tr>
+    <tr><td class="c">3b</td><td>Endurecimiento del servidor de base de datos</td><td class="r">3</td><td class="r">3,5 %</td><td class="r">5,29</td></tr>
+
+    <tr class="grp"><td colspan="5">B. Hardware y placa de circuito impreso</td></tr>
+    <tr><td class="c">4</td><td>Diseño de PCB en KiCad</td><td class="r">10</td><td class="r">11,8 %</td><td class="r">17,65</td></tr>
+    <tr><td class="c">5</td><td>Fabricación física de la PCB</td><td class="r">12</td><td class="r">14,1 %</td><td class="r">21,18</td></tr>
+    <tr><td class="c">6</td><td>Soldadura y montaje de componentes</td><td class="r">8</td><td class="r">9,4 %</td><td class="r">14,12</td></tr>
+
+    <tr class="grp"><td colspan="5">C. Infraestructura y seguridad</td></tr>
+    <tr><td class="c">7</td><td>SSH, firewall, FreeRADIUS y replicación</td><td class="r">10</td><td class="r">11,8 %</td><td class="r">17,65</td></tr>
+
+    <tr class="grp"><td colspan="5">D. Documentación y evidencias</td></tr>
+    <tr><td class="c">8</td><td>Matriz de 12 pruebas con evidencias</td><td class="r">8</td><td class="r">9,4 %</td><td class="r">14,12</td></tr>
+    <tr><td class="c">9</td><td>Informe técnico</td><td class="r">6</td><td class="r">7,1 %</td><td class="r">10,59</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2">TOTAL</td><td class="r">85</td><td class="r">100 %</td><td class="r">150,00</td></tr>
+  </tfoot>
+</table>
+
+<h2 style="margin-top:12px"><span class="n">3.2</span> Precio por componente del proyecto</h2>
+<p>Agrupando los bloques anteriores por naturaleza del trabajo:</p>
+
+<table class="keep">
+  <thead>
+    <tr><th style="width:34%">Componente</th><th style="width:12%" class="r">Horas</th><th style="width:12%" class="r">Peso</th><th style="width:16%" class="r">Valor USD</th><th>Incluye</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Electrónica</strong></td><td class="r">40</td><td class="r">47,1 %</td><td class="r"><strong>70,59</strong></td><td>Firmware, diseño de PCB, fabricación y soldadura</td></tr>
+    <tr><td><strong>Software e infraestructura</strong></td><td class="r">31</td><td class="r">36,5 %</td><td class="r"><strong>54,71</strong></td><td>Aplicación Python, base de datos, endurecimiento, SSH, RADIUS y réplica</td></tr>
+    <tr><td><strong>Documentación y pruebas</strong></td><td class="r">14</td><td class="r">16,5 %</td><td class="r"><strong>24,71</strong></td><td>Matriz de 12 pruebas e informe técnico</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td>TOTAL</td><td class="r">85</td><td class="r">100 %</td><td class="r">150,00</td><td></td></tr>
+  </tfoot>
+</table>
+
+<div class="box">
+  <div class="t">Contratación parcial</div>
+  <p>Si el cliente contrata <strong>solo la parte electrónica</strong>, el valor correspondiente es de <strong>USD 70,59</strong> (redondeado a USD 70), más los materiales que se detallan en la sección 5. El resto del proyecto queda fuera de ese alcance.</p>
+  <p>La contratación parcial no incluye el informe técnico completo ni la matriz de pruebas, que se cotizan dentro del bloque de documentación.</p>
+</div>
+
+<p style="font-size:8.6pt;color:#5a6b7c;margin-top:-4px"><strong>Modalidad de cobro:</strong> precio único cerrado de <strong>USD 150,00</strong> por el alcance completo descrito. El reparto interno por bloque se detalla en la sección 3.1 y sirve solo como referencia de valor, no como facturación por hora. Incluye diseño, desarrollo, pruebas y documentación. No incluye materiales ni servicios de terceros.</p>
 
 <!-- ============ 4. ESCENARIOS ============ -->
 <div class="keep"><h2><span class="n">4.</span> Precio y forma de contratación</h2>
@@ -241,7 +295,7 @@ ul.plain.keep { page-break-inside: avoid; }
 <p>Los siguientes conceptos <strong>no forman parte de esta oferta</strong> y corren por cuenta del cliente:</p>
 <ul class="plain">
   <li><strong>Maqueta, carcasa o estructura física del prototipo.</strong> El cliente la consigue o la fabrica por su cuenta. El servicio cubre únicamente la placa de circuito impreso y su montaje electrónico.</li>
-  <li><strong>Materiales y componentes electrónicos.</strong> El MOSFET, el diodo de protección, el LED RGB, el ventilador, el sensor BME280 o DHT22, las tarjetas RFID y los insumos de fabricación de la placa los provee el cliente o el docente.</li>
+  <li><strong>Materiales y componentes electrónicos.</strong> El MOSFET, el diodo de protección, el LED RGB, el ventilador, las tarjetas RFID y los insumos de fabricación de la placa los provee el cliente o el docente. El detalle asciende a <strong>USD 19,50</strong> y se entrega como lista de compra separada.</li>
   <li><strong>Servicios de terceros.</strong> Hosting en la nube, dominio, punto de acceso inalámbrico compatible con 802.1X y cualquier licencia de software.</li>
   <li><strong>Trámites académicos.</strong> La presentación, la defensa y la entrega formal ante el docente son responsabilidad del cliente.</li>
   <li><strong>Nada relacionado con la exposición de credenciales queda excluido:</strong> la corrección está incluida en el precio.</li>
