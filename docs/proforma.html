@@ -163,7 +163,7 @@ ul.plain.keep { page-break-inside: avoid; }
 
 <div class="box stop">
   <div class="t">Hallazgo de seguridad que requiere acción inmediata del cliente</div>
-  <p>El archivo entregado contiene las credenciales de la base de datos en texto claro, y esa base está expuesta a internet. Cualquier persona con copia del archivo puede acceder a ella. Se recomienda cambiar la contraseña y restringir el acceso antes de continuar. Este servicio no incluye la corrección de esa exposición, salvo que se contrate el bloque de infraestructura.</p>
+  <p>El archivo entregado contiene las credenciales de la base de datos en texto claro, y esa base está expuesta a internet. Cualquier persona con copia del archivo puede acceder a ella. Se recomienda cambiar la contraseña y restringir el acceso antes de continuar. <strong>La corrección de esta exposición está incluida en el precio ofertado</strong> (entregable 3b).</p>
 </div>
 
 <!-- ============ 3. ALCANCE OFERTADO ============ -->
@@ -172,99 +172,67 @@ ul.plain.keep { page-break-inside: avoid; }
 
 <table>
   <thead>
-    <tr><th style="width:6%" class="c">#</th><th style="width:52%">Entregable</th><th style="width:12%" class="r">Horas</th><th style="width:14%" class="r">Valor USD</th><th style="width:16%" class="c">Modalidad</th></tr>
+    <tr><th style="width:6%" class="c">#</th><th style="width:64%">Entregable</th><th style="width:12%" class="r">Horas</th><th style="width:18%" class="c">Modalidad</th></tr>
   </thead>
   <tbody>
     <tr class="grp"><td colspan="5">A. Desarrollo de software</td></tr>
-    <tr><td class="c">1</td><td>Firmware Arduino v2: control PWM proporcional a temperatura, LED RGB de cuatro estados, watchdog, verificación de integridad de trama y lectura serial no bloqueante</td><td class="r">10</td><td class="r">120,00</td><td class="c">Remoto</td></tr>
-    <tr><td class="c">2</td><td>Aplicación Python: autenticación de dos factores TOTP, control de acceso por roles, política de bloqueo por intentos fallidos y registro estructurado de eventos</td><td class="r">14</td><td class="r">168,00</td><td class="c">Remoto</td></tr>
-    <tr><td class="c">3</td><td>Base de datos: volcado del esquema existente, permisos granulares por rol, tablas de FreeRADIUS y conexión de las 9 tablas que el código hoy ignora</td><td class="r">4</td><td class="r">48,00</td><td class="c">Remoto</td></tr>
-    <tr><td class="c">3b</td><td>Endurecimiento del servidor de base de datos: rotación de credenciales, usuario de aplicación con privilegios mínimos, desactivación de carga local de archivos y TLS obligatorio</td><td class="r">3</td><td class="r">36,00</td><td class="c">Remoto</td></tr>
+    <tr><td class="c">1</td><td>Firmware Arduino v2: control PWM proporcional a temperatura, LED RGB de cuatro estados, watchdog, verificación de integridad de trama y lectura serial no bloqueante</td><td class="r">10</td><td class="c">Remoto</td></tr>
+    <tr><td class="c">2</td><td>Aplicación Python: autenticación de dos factores TOTP, control de acceso por roles, política de bloqueo por intentos fallidos y registro estructurado de eventos</td><td class="r">14</td><td class="c">Remoto</td></tr>
+    <tr><td class="c">3</td><td>Base de datos: volcado del esquema existente, permisos granulares por rol, tablas de FreeRADIUS y conexión de las 9 tablas que el código hoy ignora</td><td class="r">4</td><td class="c">Remoto</td></tr>
+    <tr><td class="c">3b</td><td>Endurecimiento del servidor de base de datos: rotación de credenciales, usuario de aplicación con privilegios mínimos, desactivación de carga local de archivos y TLS obligatorio</td><td class="r">3</td><td class="c">Remoto</td></tr>
 
     <tr class="grp"><td colspan="5">B. Hardware y placa de circuito impreso</td></tr>
-    <tr><td class="c">4</td><td>Diseño de PCB: esquemático formal, ruteo de pistas y verificación de reglas de diseño en KiCad</td><td class="r">10</td><td class="r">120,00</td><td class="c">Remoto</td></tr>
-    <tr><td class="c">5</td><td>Fabricación física de la placa</td><td class="r">12</td><td class="r">144,00</td><td class="c">Presencial</td></tr>
-    <tr><td class="c">6</td><td>Soldadura y montaje de componentes</td><td class="r">8</td><td class="r">96,00</td><td class="c">Presencial</td></tr>
+    <tr><td class="c">4</td><td>Diseño de PCB: esquemático formal, ruteo de pistas y verificación de reglas de diseño en KiCad</td><td class="r">10</td><td class="c">Remoto</td></tr>
+    <tr><td class="c">5</td><td>Fabricación física de la placa</td><td class="r">12</td><td class="c">Presencial</td></tr>
+    <tr><td class="c">6</td><td>Soldadura y montaje de componentes</td><td class="r">8</td><td class="c">Presencial</td></tr>
 
     <tr class="grp"><td colspan="5">C. Infraestructura y seguridad</td></tr>
-    <tr><td class="c">7</td><td>Configuración de servidores: SSH por llaves asimétricas, firewall, FreeRADIUS con 802.1X y replicación de base de datos</td><td class="r">10</td><td class="r">120,00</td><td class="c">Remoto</td></tr>
+    <tr><td class="c">7</td><td>Configuración de servidores: SSH por llaves asimétricas, firewall, FreeRADIUS con 802.1X y replicación de base de datos</td><td class="r">10</td><td class="c">Remoto</td></tr>
 
     <tr class="grp"><td colspan="5">D. Documentación y evidencias</td></tr>
-    <tr><td class="c">8</td><td>Ejecución de la matriz de 12 pruebas con ficha y captura por cada una</td><td class="r">8</td><td class="r">96,00</td><td class="c">Mixto</td></tr>
-    <tr><td class="c">9</td><td>Informe técnico con los ocho apartados que exige la guía</td><td class="r">6</td><td class="r">72,00</td><td class="c">Remoto</td></tr>
+    <tr><td class="c">8</td><td>Ejecución de la matriz de 12 pruebas con ficha y captura por cada una</td><td class="r">8</td><td class="c">Mixto</td></tr>
+    <tr><td class="c">9</td><td>Informe técnico con los ocho apartados que exige la guía</td><td class="r">6</td><td class="c">Remoto</td></tr>
   </tbody>
   <tfoot>
-    <tr><td colspan="2">TOTAL — 85 horas de trabajo técnico</td><td class="r">85</td><td class="r">1.020,00</td><td></td></tr>
+    <tr><td colspan="2">TOTAL — 85 horas de trabajo técnico</td><td class="r">85</td><td class="c">—</td></tr>
   </tfoot>
 </table>
 
-<p style="font-size:8.6pt;color:#5a6b7c;margin-top:-4px"><strong>Tarifa aplicada:</strong> USD 12,00 por hora de trabajo técnico especializado. Incluye diseño, desarrollo, pruebas y documentación. No incluye materiales ni servicios de terceros.</p>
+<p style="font-size:8.6pt;color:#5a6b7c;margin-top:-4px"><strong>Modalidad de cobro:</strong> precio único cerrado de <strong>USD 150,00</strong> por el alcance completo descrito. No se factura por hora ni por entregable individual. Incluye diseño, desarrollo, pruebas y documentación. No incluye materiales ni servicios de terceros.</p>
 
 <!-- ============ 4. ESCENARIOS ============ -->
-<div class="keep"><h2><span class="n">4.</span> Escenarios de contratación</h2>
-<p>El alcance completo son 85 horas de trabajo. Con seis días calendario hasta el lunes 4 de enero, eso equivale a catorce horas diarias sin margen para imprevistos, lo cual no es una promesa responsable. Se ofrecen dos escenarios:</p></div>
+<div class="keep"><h2><span class="n">4.</span> Precio y forma de contratación</h2>
+<p>El servicio se ofrece como <strong>precio único cerrado de USD 150,00</strong> por el alcance completo descrito en la sección anterior. No se factura por hora ni se cobra por entregable individual: el cliente paga una sola vez y recibe todo lo listado.</p></div>
 
-<div class="scen">
+<div class="scen" style="grid-template-columns: 1fr;">
   <div class="scard">
     <div class="sh">
-      <div class="tag">Escenario A</div>
+      <div class="tag">Precio único cerrado</div>
       <div class="nm">Alcance completo</div>
     </div>
     <div class="sb">
-      <div class="row"><span class="l">Horas de trabajo</span><span class="v">85 h</span></div>
-      <div class="row"><span class="l">Entrega estimada</span><span class="v">12 de enero de 2027</span></div>
+      <div class="row"><span class="l">Horas de trabajo técnico incluidas</span><span class="v">85 h</span></div>
+      <div class="row"><span class="l">Entregables incluidos</span><span class="v">10 de 10</span></div>
       <div class="row"><span class="l">Requisitos cubiertos</span><span class="v">~85 %</span></div>
-      <div class="row"><span class="l">PCB incluida</span><span class="v">Sí</span></div>
-      <div class="row"><span class="l">Riesgo de incumplimiento</span><span class="v">Bajo</span></div>
-      <div class="tot"><span class="l">Total</span><span class="v">$1.020</span></div>
-    </div>
-  </div>
-
-  <div class="scard alt">
-    <div class="sh">
-      <div class="tag">Escenario B</div>
-      <div class="nm">Entrega de emergencia</div>
-    </div>
-    <div class="sb">
-      <div class="row"><span class="l">Horas de trabajo</span><span class="v">49 h</span></div>
-      <div class="row"><span class="l">Entrega</span><span class="v">Lunes 4 de enero</span></div>
-      <div class="row"><span class="l">Requisitos cubiertos</span><span class="v">~55 %</span></div>
-      <div class="row"><span class="l">PCB incluida</span><span class="v">Solo diseño</span></div>
-      <div class="row"><span class="l">Riesgo de incumplimiento</span><span class="v">Medio</span></div>
-      <div class="tot"><span class="l">Total</span><span class="v">$588</span></div>
+      <div class="row"><span class="l">Placa de circuito impreso</span><span class="v">Diseñada y fabricada</span></div>
+      <div class="row"><span class="l">Endurecimiento del servidor</span><span class="v">Incluido</span></div>
+      <div class="row"><span class="l">Anticipo requerido</span><span class="v">USD 75,00</span></div>
+      <div class="row"><span class="l">Saldo contra entrega</span><span class="v">USD 75,00</span></div>
+      <div class="tot"><span class="l">Precio total</span><span class="v">$150</span></div>
     </div>
   </div>
 </div>
 
-<h2 style="margin-top:16px"><span class="n">4.1</span> Detalle del Escenario B — entrega de emergencia</h2>
-<p>Prioriza los bloques con mejor relación entre puntos recuperados y horas invertidas. Renuncia deliberadamente a la fabricación física de la placa y a la replicación de base de datos.</p>
-
-<table>
-  <thead>
-    <tr><th style="width:6%" class="c">#</th><th style="width:56%">Entregable</th><th style="width:12%" class="r">Horas</th><th style="width:14%" class="r">Valor USD</th><th style="width:12%" class="c">Puntos</th></tr>
-  </thead>
-  <tbody>
-    <tr><td class="c">1</td><td>Firmware Arduino v2 con PWM proporcional y LED RGB de cuatro estados</td><td class="r">10</td><td class="r">120,00</td><td class="c">4,5</td></tr>
-    <tr><td class="c">2</td><td>Aplicación Python con 2FA TOTP, roles y bloqueo por intentos</td><td class="r">14</td><td class="r">168,00</td><td class="c">5,0</td></tr>
-    <tr><td class="c">3</td><td>Registro estructurado de eventos sin secretos</td><td class="r">4</td><td class="r">48,00</td><td class="c">2,5</td></tr>
-    <tr><td class="c">4</td><td>Esquemático y ruteo de PCB en KiCad con verificación de reglas</td><td class="r">10</td><td class="r">120,00</td><td class="c">1,5</td></tr>
-    <tr><td class="c">5</td><td>SSH por llaves, firewall y endurecimiento de base de datos</td><td class="r">4</td><td class="r">48,00</td><td class="c">1,5</td></tr>
-    <tr><td class="c">5b</td><td>Rotación de credenciales y usuario de aplicación con privilegios mínimos</td><td class="r">3</td><td class="r">36,00</td><td class="c">1,5</td></tr>
-    <tr><td class="c">6</td><td>Fichas de prueba de los bloques ejecutados</td><td class="r">4</td><td class="r">48,00</td><td class="c">—</td></tr>
-  </tbody>
-  <tfoot>
-    <tr><td colspan="2">TOTAL ESCENARIO B</td><td class="r">49</td><td class="r">588,00</td><td class="c">15,0</td></tr>
-  </tfoot>
-</table>
+<div class="box">
+  <div class="t">Qué representa este precio</div>
+  <p>Las 85 horas de trabajo técnico descritas equivalen, a tarifa de mercado, a más de mil dólares. El precio de <strong>USD 150,00</strong> es un valor de colaboración académica, no una tarifa profesional. Se ofrece en esas condiciones por el contexto del proyecto y porque el cliente ya aportó parte del trabajo previo.</p>
+  <p>Ese precio asume que el cliente entrega los materiales y componentes el primer día, y que no hay cambios de alcance después de la firma.</p>
+</div>
 
 <div class="box warn">
-  <div class="t">Lo que el Escenario B no incluye</div>
-  <ul>
-    <li>Fabricación física de la placa y soldadura — se pierden 2,5 puntos de la rúbrica de Electrónica.</li>
-    <li>Replicación de base de datos y conmutación ante fallos — se pierden 3,0 puntos, el criterio de mayor peso.</li>
-    <li>FreeRADIUS y autenticación 802.1X — se pierden 2,0 puntos.</li>
-    <li>Informe técnico completo — se entrega una versión reducida.</li>
-  </ul>
+  <div class="t">Condición sobre el plazo</div>
+  <p>Con seis días calendario hasta el lunes 4 de enero, las 85 horas de trabajo equivalen a catorce horas diarias sin margen para imprevistos. Por eso el alcance se ejecuta en el orden de prioridad de la sección 3, y si el tiempo no alcanza para todo, se entrega lo que esté terminado y verificado, no trabajo a medias.</p>
+  <p>Si los componentes llegan después del miércoles 30 de diciembre, el firmware no se puede probar contra el hardware real y la entrega se degrada a código sin validación física.</p>
 </div>
 
 <!-- ============ 5. EXCLUSIONES ============ -->
@@ -275,7 +243,7 @@ ul.plain.keep { page-break-inside: avoid; }
   <li><strong>Materiales y componentes electrónicos.</strong> El MOSFET, el diodo de protección, el LED RGB, el ventilador, el sensor BME280 o DHT22, las tarjetas RFID y los insumos de fabricación de la placa los provee el cliente o el docente.</li>
   <li><strong>Servicios de terceros.</strong> Hosting en la nube, dominio, punto de acceso inalámbrico compatible con 802.1X y cualquier licencia de software.</li>
   <li><strong>Trámites académicos.</strong> La presentación, la defensa y la entrega formal ante el docente son responsabilidad del cliente.</li>
-  <li><strong>Corrección de la exposición de credenciales actual</strong>, salvo que se contrate el bloque de infraestructura del Escenario A.</li>
+  <li><strong>Nada relacionado con la exposición de credenciales queda excluido:</strong> la corrección está incluida en el precio.</li>
   <li><strong>Cambios de alcance posteriores a la firma.</strong> Se cotizan por separado.</li>
 </ul>
 
@@ -285,9 +253,10 @@ ul.plain.keep { page-break-inside: avoid; }
 <table class="nobreak">
   <thead><tr><th style="width:26%">Concepto</th><th>Condición</th></tr></thead>
   <tbody>
-    <tr><td><strong>Forma de pago</strong></td><td>50 % al aceptar la proforma y 50 % contra entrega del material. Sin anticipo no se inicia el trabajo.</td></tr>
+    <tr><td><strong>Precio</strong></td><td>USD 150,00 cerrado por el alcance completo. No se factura por hora ni por entregable.</td></tr>
+    <tr><td><strong>Forma de pago</strong></td><td>USD 75,00 al aceptar la proforma y USD 75,00 contra entrega del material. Sin anticipo no se inicia el trabajo.</td></tr>
     <tr><td><strong>Medio de pago</strong></td><td>Transferencia bancaria o depósito. Se emite comprobante por cada pago.</td></tr>
-    <tr><td><strong>Plazo de entrega</strong></td><td>Según el escenario contratado. El plazo corre desde la confirmación del anticipo y la entrega de los materiales por parte del cliente.</td></tr>
+    <tr><td><strong>Plazo de entrega</strong></td><td>Lunes 4 de enero de 2027, contado desde la confirmación del anticipo y la entrega de los materiales por parte del cliente.</td></tr>
     <tr><td><strong>Revisiones incluidas</strong></td><td>Dos rondas de ajustes sin costo sobre lo entregado. Cambios de alcance se cotizan aparte.</td></tr>
     <tr><td><strong>Garantía</strong></td><td>15 días calendario sobre defectos de funcionamiento del código y de la placa entregada. No cubre daños por mal uso ni componentes quemados.</td></tr>
     <tr><td><strong>Propiedad del código</strong></td><td>El código fuente se entrega al cliente al completarse el pago total. El prestador conserva el derecho de reutilizar componentes genéricos.</td></tr>
@@ -299,21 +268,25 @@ ul.plain.keep { page-break-inside: avoid; }
 <div class="box warn">
   <div class="t">Nota sobre la base de datos existente</div>
   <p>El esquema actual ahorra aproximadamente 2 horas de diseño, pero obliga a invertir 3 horas en corregir la configuración de seguridad del servidor. El neto es 1 hora adicional respecto a la estimación inicial.</p>
-  <p>La corrección de la exposición actual de credenciales <strong>sí está incluida</strong> en ambos escenarios, porque sin ella el sistema no puede considerarse entregable.</p>
+  <p>La corrección de la exposición actual de credenciales <strong>está incluida</strong> en el precio, porque sin ella el sistema no puede considerarse entregable.</p>
 </div>
 
 <div class="box">
   <div class="t">Nota sobre el plazo</div>
-  <p>La fecha del lunes 4 de enero es alcanzable únicamente con el Escenario B y con los materiales en mano el primer día. Si los componentes llegan después del miércoles 30 de diciembre, el firmware no se puede probar contra el hardware real y la entrega se degrada a código sin validación física.</p>
+  <p>La fecha del lunes 4 de enero es alcanzable únicamente con los materiales en mano el primer día. Si los componentes llegan después del miércoles 30 de diciembre, el firmware no se puede probar contra el hardware real y la entrega se degrada a código sin validación física.</p>
 </div>
 
 <!-- ============ 7. RESUMEN ============ -->
 <h2><span class="n">7.</span> Resumen de la oferta</h2>
 <table class="nobreak">
-  <thead><tr><th>Escenario</th><th class="r" style="width:14%">Horas</th><th class="r" style="width:18%">Valor total</th><th class="r" style="width:18%">Anticipo 50 %</th><th class="c" style="width:16%">Entrega</th></tr></thead>
+  <thead><tr><th>Concepto</th><th class="r" style="width:18%">Valor</th></tr></thead>
   <tbody>
-    <tr><td><strong>A.</strong> Alcance completo</td><td class="r">85</td><td class="r"><strong>$1.020,00</strong></td><td class="r">$510,00</td><td class="c">12 ene 2027</td></tr>
-    <tr><td><strong>B.</strong> Entrega de emergencia</td><td class="r">49</td><td class="r"><strong>$588,00</strong></td><td class="r">$294,00</td><td class="c">4 ene 2027</td></tr>
+    <tr><td><strong>Precio total cerrado</strong></td><td class="r"><strong>USD 150,00</strong></td></tr>
+    <tr><td>Anticipo a la firma</td><td class="r">USD 75,00</td></tr>
+    <tr><td>Saldo contra entrega</td><td class="r">USD 75,00</td></tr>
+    <tr><td>Horas de trabajo técnico incluidas</td><td class="r">85 h</td></tr>
+    <tr><td>Entregables incluidos</td><td class="r">10 de 10</td></tr>
+    <tr><td>Fecha de entrega</td><td class="r">4 de enero de 2027</td></tr>
   </tbody>
 </table>
 
