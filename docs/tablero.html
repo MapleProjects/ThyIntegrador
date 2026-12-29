@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThyIntegrador · Tablero de Estado del Proyecto</title>
+<style>
+:root{
+  --bg-0:#0b1017;
+  --bg-1:#111a24;
+  --bg-2:#16212e;
+  --glass:rgba(255,255,255,.045);
+  --glass-2:rgba(255,255,255,.075);
+  --stroke:rgba(255,255,255,.10);
+  --stroke-2:rgba(255,255,255,.16);
+  --txt:#e8edf3;
+  --txt-2:#9fb0c2;
+  --txt-3:#6b7d90;
+  --ok:#5fbf9a;
+  --ok-bg:rgba(95,191,154,.13);
+  --warn:#d9a441;
+  --warn-bg:rgba(217,164,65,.13);
+  --bad:#c96a6a;
+  --bad-bg:rgba(201,106,106,.13);
+  --info:#6f9fd8;
+  --info-bg:rgba(111,159,216,.13);
+  --accent:#8aa9c9;
+  --radius:16px;
+  --shadow:0 8px 32px rgba(0,0,0,.42);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg-0);
+  color:var(--txt);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  padding:0 0 80px;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 600px at 12% -8%, rgba(111,159,216,.16), transparent 62%),
+    radial-gradient(760px 520px at 88% 4%, rgba(95,191,154,.11), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, rgba(138,169,201,.10), transparent 62%),
+    linear-gradient(168deg,#0b1017 0%,#101923 46%,#0c131b 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 78%);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+
+/* ---------- glass ---------- */
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.055);
+}
+
+/* ---------- header ---------- */
+header{padding:52px 0 30px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--txt-3);font-weight:600;margin-bottom:16px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);opacity:.7}
+h1{
+  font-size:clamp(26px,3.6vw,40px);font-weight:650;letter-spacing:-.022em;
+  line-height:1.16;margin-bottom:12px;
+}
+h1 span{color:var(--accent)}
+.sub{color:var(--txt-2);font-size:15px;max-width:760px}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;
+}
+.chip{
+  font-size:11.5px;padding:6px 12px;border-radius:999px;
+  background:var(--glass-2);border:1px solid var(--stroke);
+  color:var(--txt-2);letter-spacing:.02em;
+}
+.chip b{color:var(--txt);font-weight:600}
+
+/* ---------- kpi ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:14px;margin:34px 0 10px}
+.kpi{padding:20px 20px 18px;position:relative;overflow:hidden}
+.kpi::after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--accent);opacity:.55;
+}
+.kpi.ok::after{background:var(--ok)}
+.kpi.warn::after{background:var(--warn)}
+.kpi.bad::after{background:var(--bad)}
+.kpi .lbl{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt-3);font-weight:600}
+.kpi .val{font-size:31px;font-weight:650;letter-spacing:-.03em;margin:7px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:14px;color:var(--txt-3);font-weight:500;letter-spacing:0}
+.kpi .note{font-size:11.5px;color:var(--txt-3)}
+
+/* ---------- countdown ---------- */
+.countdown{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:center;
+  padding:22px 26px;margin-top:26px;border-left:2px solid var(--warn);
+  background:linear-gradient(90deg,rgba(217,164,65,.09),rgba(255,255,255,.03) 55%);
+}
+.cd-label{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt-3);font-weight:600}
+.cd-date{font-size:15px;font-weight:620;margin-top:3px}
+.cd-mid{text-align:center;padding:0 22px;border-left:1px solid var(--stroke);border-right:1px solid var(--stroke)}
+.cd-days{font-size:38px;font-weight:680;letter-spacing:-.04em;line-height:1;color:var(--warn);font-variant-numeric:tabular-nums}
+.cd-days small{font-size:13px;font-weight:500;color:var(--txt-3);margin-left:6px;letter-spacing:0}
+.cd-sub{font-size:10.5px;color:var(--txt-3);margin-top:5px}
+.cd-warn{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.cd-note{font-size:12px;color:var(--txt-2);margin-top:5px;line-height:1.5}
+@media(max-width:760px){
+  .countdown{grid-template-columns:1fr;gap:16px}
+  .cd-mid{border:none;padding:0;text-align:left}
+}
+
+/* ---------- sections ---------- */
+section{margin-top:52px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head h2{font-size:19px;font-weight:620;letter-spacing:-.012em}
+.sec-head .num{
+  font-size:11px;font-weight:700;color:var(--txt-3);letter-spacing:.1em;
+  font-variant-numeric:tabular-nums;
+}
+.sec-head .desc{font-size:13px;color:var(--txt-3);margin-left:auto}
+
+/* ---------- progress rows ---------- */
+.prog{padding:22px 24px}
+.prow{display:grid;grid-template-columns:190px 1fr 96px;gap:16px;align-items:center;padding:9px 0}
+.prow + .prow{border-top:1px solid rgba(255,255,255,.045)}
+.pname{font-size:13px;color:var(--txt-2)}
+.pname b{color:var(--txt);font-weight:600}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .b-ok{background:linear-gradient(90deg,#4fa885,#6fd0a8)}
+.bar .b-warn{background:linear-gradient(90deg,#b8873a,#e0b45c)}
+.pnum{font-size:12px;color:var(--txt-3);text-align:right;font-variant-numeric:tabular-nums}
+.pnum b{color:var(--txt);font-weight:600}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{
+  text-align:left;padding:13px 16px;font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--txt-3);font-weight:600;
+  border-bottom:1px solid var(--stroke-2);white-space:nowrap;
+  background:rgba(255,255,255,.028);
+}
+tbody td{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.042);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.028)}
+td.id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--accent);white-space:nowrap}
+td.ev{color:var(--txt-3);font-size:12px}
+td.ev code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:rgba(255,255,255,.055);padding:1px 5px;border-radius:4px;color:var(--txt-2)}
+
+/* ---------- badges ---------- */
+.b{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;
+   padding:3px 9px;border-radius:999px;letter-spacing:.03em;white-space:nowrap}
+.b::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.b.ok{color:var(--ok);background:var(--ok-bg)}
+.b.warn{color:var(--warn);background:var(--warn-bg)}
+.b.bad{color:var(--bad);background:var(--bad-bg)}
+.b.info{color:var(--info);background:var(--info-bg)}
+
+/* ---------- cards grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{padding:20px 22px}
+.card h3{font-size:13.5px;font-weight:620;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card .csub{font-size:11.5px;color:var(--txt-3);margin-bottom:14px}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.card li{font-size:12.5px;color:var(--txt-2);padding-left:16px;position:relative;line-height:1.5}
+.card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--txt-3);opacity:.6}
+.card li b{color:var(--txt);font-weight:600}
+.card li code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:rgba(255,255,255,.055);padding:1px 5px;border-radius:4px;color:var(--txt-2)}
+
+/* ---------- alert ---------- */
+.alert{padding:20px 24px;border-left:2px solid var(--bad);background:rgba(201,106,106,.07)}
+.alert h3{font-size:13.5px;font-weight:620;color:#e0a0a0;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+.alert p{font-size:12.5px;color:var(--txt-2);margin-bottom:10px}
+.alert code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;
+  background:rgba(0,0,0,.32);padding:2px 7px;border-radius:4px;color:#e8b0b0;display:inline-block}
+
+/* ---------- filters ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.fbtn{
+  font-size:11.5px;font-weight:600;padding:7px 15px;border-radius:999px;cursor:pointer;
+  background:var(--glass);border:1px solid var(--stroke);color:var(--txt-2);
+  transition:all .16s ease;font-family:inherit;
+}
+.fbtn:hover{background:var(--glass-2);color:var(--txt)}
+.fbtn.active{background:rgba(138,169,201,.18);border-color:rgba(138,169,201,.42);color:#cfe0f0}
+
+/* ---------- footer ---------- */
+footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--stroke);
+  font-size:11.5px;color:var(--txt-3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- responsive ---------- */
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .prow{grid-template-columns:1fr;gap:7px}
+  .pnum{text-align:left}
+  header{padding:34px 0 20px}
+  .sec-head .desc{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Proyecto Integrador · Electrónica I + Seguridad Informática</div>
+  <h1>Smart Data Center<br><span>Tablero de estado y cobertura</span></h1>
+  <p class="sub">Cruce de las tres fuentes del proyecto: la guía oficial del docente, el firmware del microcontrolador y la aplicación Python recibida. Cada requisito tiene estado verificado contra el código real, no contra lo declarado.</p>
+  <div class="meta">
+    <span class="chip">Carrera <b>Administración de Infraestructura y Plataformas Tecnológicas</b></span>
+    <span class="chip">Sede <b>Campus Balzay</b></span>
+    <span class="chip">Periodo <b>Sep 2026 – Feb 2027</b></span>
+    <span class="chip">Quedan <b>6 días</b></span>
+    <span class="chip">Entrega <b>lun 4 ene 2027</b></span>
+    <span class="chip">Puntaje <b>15 + 15 pts</b></span>
+  </div>
+</header>
+
+<div class="glass countdown" id="countdown">
+  <div class="cd-left">
+    <div class="cd-label">Entrega</div>
+    <div class="cd-date">Lunes 4 de enero de 2027</div>
+  </div>
+  <div class="cd-mid">
+    <div class="cd-days"><span id="cd-num">6</span><small>días</small></div>
+    <div class="cd-sub">desde el martes 29 de diciembre de 2026</div>
+  </div>
+  <div class="cd-right">
+    <div class="cd-warn">Alcance recortado</div>
+    <div class="cd-note">En 6 días no entra todo. El plan de abajo prioriza por puntos recuperables.</div>
+  </div>
+</div>
+
+<!-- KPIs -->
+<div class="kpis" id="kpis"></div>
+
+<!-- 1. Cobertura por bloque -->
+<section>
+  <div class="sec-head">
+    <span class="num">01</span>
+    <h2>Cobertura por bloque</h2>
+    <span class="desc">244 requisitos de implementación · 79 documentales</span>
+  </div>
+  <div class="glass prog" id="prog"></div>
+</section>
+
+<!-- 2. Lo que SÍ está hecho -->
+<section>
+  <div class="sec-head">
+    <span class="num">02</span>
+    <h2>Lo que sí está hecho</h2>
+    <span class="desc">Verificado contra el código, con archivo y línea</span>
+  </div>
+  <div class="glass tbl-wrap">
+    <table>
+      <thead><tr><th style="width:110px">Requisito</th><th>Qué exige</th><th style="width:38%">Evidencia real</th><th style="width:90px">Estado</th></tr></thead>
+      <tbody id="tb-done"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3. Parcial -->
+<section>
+  <div class="sec-head">
+    <span class="num">03</span>
+    <h2>Parcialmente cubierto</h2>
+    <span class="desc">Existe algo, pero no alcanza el descriptor de la rúbrica</span>
+  </div>
+  <div class="glass tbl-wrap">
+    <table>
+      <thead><tr><th style="width:110px">Requisito</th><th>Qué exige</th><th style="width:38%">Qué falta exactamente</th><th style="width:90px">Estado</th></tr></thead>
+      <tbody id="tb-partial"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. Faltante -->
+<section>
+  <div class="sec-head">
+    <span class="num">04</span>
+    <h2>Lo que falta</h2>
+    <span class="desc">Filtra por bloque</span>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="glass tbl-wrap">
+    <table>
+      <thead><tr><th style="width:110px">Requisito</th><th>Qué exige</th><th style="width:34%">Qué hay que construir</th><th style="width:90px">Estado</th></tr></thead>
+      <tbody id="tb-missing"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5. Rúbrica -->
+<section>
+  <div class="sec-head">
+    <span class="num">05</span>
+    <h2>Trazabilidad con la rúbrica</h2>
+    <span class="desc">14 criterios · 30 puntos</span>
+  </div>
+  <div class="glass tbl-wrap">
+    <table>
+      <thead><tr><th style="width:56px">Pts</th><th>Criterio de evaluación</th><th style="width:26%">Requisitos que lo sostienen</th><th style="width:110px">Estado</th></tr></thead>
+      <tbody id="tb-rubric"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 6. Pruebas -->
+<section>
+  <div class="sec-head">
+    <span class="num">06</span>
+    <h2>Las 12 pruebas obligatorias</h2>
+    <span class="desc">Ninguna ejecutada con evidencia</span>
+  </div>
+  <div class="glass tbl-wrap">
+    <table>
+      <thead><tr><th style="width:44px">N°</th><th>Prueba</th><th style="width:30%">Evidencia que exige la guía</th><th style="width:150px">Bloqueada por</th><th style="width:90px">Estado</th></tr></thead>
+      <tbody id="tb-tests"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 7. Riesgos -->
+<section>
+  <div class="sec-head">
+    <span class="num">07</span>
+    <h2>Riesgos críticos detectados</h2>
+    <span class="desc">Seguridad y estabilidad</span>
+  </div>
+  <div class="grid" id="risks"></div>
+</section>
+
+<!-- 8. Bloqueos -->
+<section>
+  <div class="sec-head">
+    <span class="num">08</span>
+    <h2>Bloqueos externos</h2>
+    <span class="desc">No dependen del código</span>
+  </div>
+  <div class="glass tbl-wrap">
+    <table>
+      <thead><tr><th>Bloqueo</th><th style="width:130px">Impacto</th><th style="width:38%">Alternativa viable</th></tr></thead>
+      <tbody id="tb-blocks"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 9. Plan -->
+<section>
+  <div class="sec-head">
+    <span class="num">09</span>
+    <h2>Plan de cierre</h2>
+    <span class="desc">6 días hacia el lunes 4 de enero</span>
+  </div>
+  <div class="grid" id="plan"></div>
+</section>
+
+<!-- 10. Recorte de alcance -->
+<section>
+  <div class="sec-head">
+    <span class="num">10</span>
+    <h2>Qué entra y qué no en 6 días</h2>
+    <span class="desc">Decisión de alcance, no de esfuerzo</span>
+  </div>
+  <div class="grid" id="scope"></div>
+</section>
+
+<!-- 11. Pedir -->
+<section>
+  <div class="sec-head">
+    <span class="num">11</span>
+    <h2>Pendiente de recibir</h2>
+    <span class="desc">Insumos que faltan del equipo</span>
+  </div>
+  <div class="glass card">
+    <ul id="pending"></ul>
+  </div>
+</section>
+
+<footer>
+  <span>ThyIntegrador · Tablero generado a partir de <code>docs/requerimientos.md</code>, <code>firmware/elec_actu_v1_original.ino</code> y <code>app/recibido/main_v1.py</code></span>
+  <span>323 requisitos · 3 fuentes cruzadas</span>
+</footer>
+
+</div>
+
+<script>
+/* ============================================================
+   DATOS — cada requisito con estado verificado
+   ============================================================ */
+const REQ = [
+/* ---------- ELECTRÓNICA I (30) ---------- */
+["REQ-ELE-01","Microcontrolador que gobierne el subsistema ambiental","done","Arduino MEGA — pin 53 del RC522 solo existe en MEGA"],
+["REQ-ELE-02","Sensor de temperatura y humedad (BME280 o DHT22)","partial","Usa DHT11 en pin 2: ±2 °C y ±5 % HR, 1 Hz máximo. La guía pide BME280 o DHT22"],
+["REQ-ELE-03","Lectura estable y calibrada","missing","Sin filtro de media móvil ni comparación con instrumento de referencia"],
+["REQ-ELE-04","Etapa de potencia con transistor o MOSFET","missing","No existe. Falta MOSFET IRLZ44N y resistencia de gate"],
+["REQ-ELE-05","Diodo de protección contra fuerza contraelectromotriz","missing","No existe. Falta 1N4007 en paralelo con el ventilador"],
+["REQ-ELE-06","Control de velocidad por PWM","missing","Cero ocurrencias de analogWrite en las 286 líneas del firmware"],
+["REQ-ELE-07","PWM proporcional a la temperatura","missing","No hay lazo de control: el sensor solo reporta, no actúa"],
+["REQ-ELE-08","Visualización local o transmisión al supervisor","done","Serial 9600 emite DHT,temperatura,humedad cada 2 s"],
+["REQ-ELE-09","Curva de control documentada","missing","Sin definir T_MIN, T_MAX, zona muerta ni histéresis"],
+["REQ-ELE-10","Comportamiento seguro ante fallo del sensor","missing","Imprime ERROR y continúa igual: el rack queda sin ventilación"],
+["REQ-ELE-11","Mejoras opcionales del subsistema ambiental","missing","Opcional: pantalla OLED, histórico, alertas por umbral"],
+["REQ-ELE-12","Lector RFID RC522","done","MFRC522 con SS=53, RST=5, SPI inicializado"],
+["REQ-ELE-13","Distinguir tarjeta autorizada de no autorizada","done","Delega en Python: validar_tarjeta() compara UID contra la BD"],
+["REQ-ELE-14","Servomotor como cerradura electromecánica","done","SG90 en pin 6, 0° cerrado y 90° abierto"],
+["REQ-ELE-15","LED RGB con cuatro estados","missing","Solo hay LED verde (pin 7) y rojo (pin 8). Falta azul de reposo y parpadeo de alerta"],
+["REQ-ELE-16","Diferenciación visual clara entre estados","partial","2 de 4 estados implementados: concedido y denegado"],
+["REQ-ELE-17","Integración con la aplicación para validar 1FA y 2FA","done","Espera ACCESS,1 o ACCESS,0 por serial antes de abrir"],
+["REQ-ELE-18","Cierre temporizado del servomotor","done","duracionApertura = 3000 ms, controlarPuerta() en el loop"],
+["REQ-ELE-19","Registro de cada evento de acceso","done","Emite ACCESO_AUTORIZADO y ACCESO_DENEGADO por serial"],
+["REQ-ELE-20","Mejoras opcionales del subsistema de acceso","missing","Opcional: teclado matricial, pantalla OLED, sensor de puerta"],
+["REQ-ELE-21","Detección de puerta forzada","missing","Opcional: requiere sensor de puerta abierta"],
+["REQ-ELE-22","Esquemático formal en software EDA","missing","Nada. Diseñar en KiCad o EasyEDA"],
+["REQ-ELE-23","Ruteo de pistas y distribución de componentes","missing","Nada"],
+["REQ-ELE-24","DRC verificado sin cruces erróneos","missing","Nada"],
+["REQ-ELE-25","Fabricación de la PCB","missing","Nada. Química, CNC o manufactura profesional"],
+["REQ-ELE-26","Montaje y soldadura de componentes","missing","Nada"],
+["REQ-ELE-27","Operatividad eléctrica comprobada","missing","Nada. Falta prueba de continuidad y voltajes"],
+["REQ-ELE-28","Al menos una PCB funcional","missing","Nada"],
+["REQ-ELE-29","Pruebas operativas sobre la placa montada","missing","Nada"],
+["REQ-ELE-30","Operación conjunta de ambos subsistemas","missing","Imposible sin el control PWM del ventilador"],
+
+/* ---------- SEGURIDAD INFORMÁTICA (68) ---------- */
+["REQ-SEG-01","Aplicación administrativa en Python vinculada a MariaDB","partial","main.py existe pero usa mysql-connector-python, no el conector mariadb"],
+["REQ-SEG-02","Administración de usuarios (alta, baja, modificación)","partial","Solo crear_usuario_prueba(): no hay CRUD real ni interfaz"],
+["REQ-SEG-03","Administración de roles","missing","ROL_USUARIO = 3 hardcodeado en la línea 36"],
+["REQ-SEG-04","Administración de tarjetas RFID","done","registrar_tarjeta() y validar_tarjeta() con SELECT e INSERT parametrizados"],
+["REQ-SEG-05","Administración de estados","partial","Valida tarjeta.activa y usuario.activo, pero no se pueden cambiar desde la app"],
+["REQ-SEG-06","Hashing con Argon2id o bcrypt","done","bcrypt.hashpw con bcrypt.gensalt() en línea 110"],
+["REQ-SEG-07","Salt único por usuario generado automáticamente","done","gensalt() genera salt aleatorio en cada hash"],
+["REQ-SEG-08","2FA TOTP compatible con Google Authenticator","missing","Cero ocurrencias de pyotp. No hay segundo factor"],
+["REQ-SEG-09","Flujo 1FA seguido de 2FA","missing","El campo autenticacion se inserta fijo como '1FA'"],
+["REQ-SEG-10","Rechazo de token expirado","missing","No existe validación de token"],
+["REQ-SEG-11","Flujo 2FA operativo con rechazo de accesos inválidos","missing","Sin implementar"],
+["REQ-SEG-12","Secreto TOTP cifrado en la base de datos","missing","No existe la columna ni el enrolamiento"],
+["REQ-SEG-13","Anti-replay del código TOTP","missing","Sin implementar"],
+["REQ-SEG-14","Política de bloqueo por intentos fallidos","missing","No hay contador ni bloqueo de cuenta"],
+["REQ-SEG-15","Recuperación y regeneración de secreto TOTP","missing","Sin implementar"],
+["REQ-SEG-16","Principio de menor privilegio en MariaDB","missing","Usuario con contraseña trivial sobre un MySQL público"],
+["REQ-SEG-17","Consultas SQL parametrizadas en el 100 % de las operaciones","done","Todas usan %s con tuplas: bien hecho"],
+["REQ-SEG-18","Resistencia a inyección SQL","done","La parametrización neutraliza payloads como ' OR '1'='1"],
+["REQ-SEG-19","Validación de entradas","partial","Solo try/except ValueError: sin validar longitud, rango ni formato"],
+["REQ-SEG-20","Control de acceso basado en roles (RBAC)","missing","No hay verificación de permisos en ninguna parte del código"],
+["REQ-SEG-21","Login con credenciales correctas, erróneas y por rol","partial","Login por RFID funciona; no existe login de aplicación"],
+["REQ-SEG-22","Cuentas de base de datos separadas por función","missing","Una sola cuenta para todo"],
+["REQ-SEG-23","Hardening de MariaDB","missing","Puerto 3306 expuesto a internet, sin local_infile=0 ni bind-address"],
+["REQ-SEG-24","Errores sin revelar detalles internos","partial","print('Error MySQL:', error) expone el error completo"],
+["REQ-SEG-25","SSH exclusivamente por llaves asimétricas","missing","Sin configurar"],
+["REQ-SEG-26","PasswordAuthentication deshabilitado","missing","Sin configurar"],
+["REQ-SEG-27","PermitRootLogin no y AllowUsers explícito","missing","Sin configurar"],
+["REQ-SEG-28","Evidencia de Permission denied por contraseña","missing","Sin ejecutar"],
+["REQ-SEG-29","Puerto SSH no estándar","missing","Sin definir"],
+["REQ-SEG-30","Protección de llaves privadas con passphrase y permisos 600","missing","Sin generar llaves"],
+["REQ-SEG-31","Protección contra fuerza bruta","missing","Sin fail2ban ni equivalente"],
+["REQ-SEG-32","Firewall perimetral con política deny por defecto","missing","Sin configurar"],
+["REQ-SEG-33","FreeRADIUS integrado con MariaDB por módulo SQL","missing","Sin instalar"],
+["REQ-SEG-34","802.1X / WPA2-Enterprise con AP compatible","missing","Sin configurar. Depende del AP del laboratorio"],
+["REQ-SEG-35","Perfiles diferenciados corporativo e invitado","missing","Sin implementar"],
+["REQ-SEG-36","Evidencia de Access-Accept en freeradius -X","missing","Sin ejecutar"],
+["REQ-SEG-37","Aislamiento de red de invitados por VLAN o firewall","missing","Sin implementar"],
+["REQ-SEG-38","Tablas RADIUS: radcheck, radreply, radusergroup, radacct","missing","No existen"],
+["REQ-SEG-39","Secreto compartido robusto entre AP y RADIUS","missing","Sin definir"],
+["REQ-SEG-40","Identidad única entre aplicación y RADIUS","missing","Sin unificar"],
+["REQ-SEG-41","Esquema híbrido con servidor principal en nube","missing","Sin aprovisionar"],
+["REQ-SEG-42","Replicación de MariaDB del principal al secundario","missing","Cero ocurrencias de replicación en el código"],
+["REQ-SEG-43","Procedimientos de contingencia documentados","missing","Sin runbook"],
+["REQ-SEG-44","Métricas RTO y RPO definidas","missing","Sin definir"],
+["REQ-SEG-45","Conmutación ante fallos demostrada","missing","Sin probar"],
+["REQ-SEG-46","Replicación funcional nube a local","missing","Sin configurar"],
+["REQ-SEG-47","Monitoreo de la réplica con alerta de retraso","missing","Sin implementar"],
+["REQ-SEG-48","Respaldo con restauración probada","missing","Sin implementar"],
+["REQ-SEG-49","RTO y RPO medidos, no estimados","missing","Sin medir"],
+["REQ-SEG-50","Pruebas controladas de concurrencia y carga","missing","Sin ejecutar"],
+["REQ-SEG-51","Pruebas de inyección SQL en formularios","missing","Sin ejecutar"],
+["REQ-SEG-52","Validación de políticas de bloqueo","missing","No hay política que validar"],
+["REQ-SEG-53","Reporte de latencia, tasa de éxito y tiempos","missing","Sin ejecutar"],
+["REQ-SEG-54","Ejecución ética y controlada de las pruebas","missing","Sin protocolo"],
+["REQ-SEG-55","Herramienta de carga documentada","missing","Sin definir JMeter, Locust o k6"],
+["REQ-SEG-56","Registro estructurado de eventos","missing","Todo va por print(): cero ocurrencias de logging"],
+["REQ-SEG-57","Prohibición de registrar contraseñas y semillas","missing","El .env con PASSWORD_PRUEBA viaja dentro del ZIP entregable"],
+["REQ-SEG-58","Trazas estructuradas sin secretos","missing","Sin archivo de log"],
+["REQ-SEG-59","Bitácora integral física, lógica y de red","missing","Solo tablas intentos_login y eventos_acceso, sin log de aplicación"],
+["REQ-SEG-60","Formato JSON con rotación y retención","missing","Sin implementar"],
+["REQ-SEG-61","Logs a prueba de manipulación","missing","Sin implementar"],
+["REQ-SEG-62","Anonimización de datos personales en evidencias","missing","Sin aplicar"],
+["REQ-SEG-63","Política de contraseñas de 12 caracteres con complejidad","missing","Sin implementar"],
+["REQ-SEG-64","Bloqueo temporal tras N intentos fallidos","missing","Sin implementar"],
+["REQ-SEG-65","Expiración de sesión por inactividad","missing","No hay concepto de sesión"],
+["REQ-SEG-66","Cambio obligatorio de contraseña en primer login","missing","Sin implementar"],
+["REQ-SEG-67","El hash nunca se muestra ni se exporta","missing","Sin control"],
+["REQ-SEG-68","Auditoría de transacciones administrativas","missing","Sin implementar"],
+
+/* ---------- ARTICULACIÓN (14) ---------- */
+["REQ-INT-01","Modelo relacional normalizado en 3FN","missing","No enviaron el schema.sql: se desconoce el modelo"],
+["REQ-INT-02","Esquema optimizado con índices","missing","Sin DDL que auditar"],
+["REQ-INT-03","Permisos y roles granulares en MariaDB","missing","Sin GRANT"],
+["REQ-INT-04","Hardening de MariaDB","missing","Sin configurar"],
+["REQ-INT-05","Tabla de auditoría de eventos","missing","Existen eventos_acceso e intentos_login, pero sin diseño de auditoría"],
+["REQ-INT-06","Distribución física del prototipo","missing","Sin definir"],
+["REQ-INT-07","Canalización y peinado de cableado","missing","Sin ejecutar"],
+["REQ-INT-08","Dimensionamiento de refrigeración","missing","Sin calcular"],
+["REQ-INT-09","Monitoreo térmico del rack","missing","El sensor reporta, pero no hay control ni alerta"],
+["REQ-INT-10","Criterio de continuidad operativa","missing","Sin documentar"],
+["REQ-INT-11","Aprovisionamiento del servidor en nube","missing","Sin documentar"],
+["REQ-INT-12","Configuración y seguridad del servidor en nube","missing","Sin documentar"],
+["REQ-INT-13","Conectividad híbrida segura","missing","Sin VPN ni túnel"],
+["REQ-INT-14","Sincronización de datos nube a local","missing","Sin replicación"],
+
+/* ---------- ARQUITECTURA (13) ---------- */
+["REQ-ARQ-01","MariaDB como núcleo de identidades, tarjetas y auditoría","missing","Existe la base seguridad, pero sin DDL entregado"],
+["REQ-ARQ-02","Credenciales cifradas con algoritmos adaptativos","partial","bcrypt sí, pero el .env con contraseñas viaja en el ZIP"],
+["REQ-ARQ-03","Modelo de datos mínimo con 8 tablas","missing","Solo se usan 5 tablas; faltan roles, auditoría y RADIUS"],
+["REQ-ARQ-04","Aplicación Python con 1FA/2FA y validación de privilegios","partial","1FA sí, 2FA y privilegios no"],
+["REQ-ARQ-05","Comunicación con hardware por serial o servicio web local","done","pyserial sobre COM5 a 9600 baudios"],
+["REQ-ARQ-06","Prohibido que el microcontrolador acceda directo a la base","done","Todo pasa por la aplicación Python"],
+["REQ-ARQ-07","Integridad de trama con checksum o autenticación","missing","Sin checksum: un ACCESS,1 inyectado por ruido abre la puerta"],
+["REQ-ARQ-08","Servicio web local con autenticación","missing","No aplica todavía: solo serial"],
+["REQ-ARQ-09","FreeRADIUS consultando MariaDB por módulo SQL","missing","Sin instalar"],
+["REQ-ARQ-10","Autenticación 802.1X de clientes inalámbricos","missing","Sin configurar"],
+["REQ-ARQ-11","Replicación del principal en nube al secundario local","missing","Sin configurar"],
+["REQ-ARQ-12","Ambos servidores administrados solo por SSH con llaves","missing","Sin configurar"],
+["REQ-ARQ-13","Dirección de replicación explícita y documentada","missing","Sin definir"],
+
+/* ---------- STACK (26) ---------- */
+["REQ-RES-01","Microcontrolador con GPIO y PWM suficientes","done","Arduino MEGA"],
+["REQ-RES-02","Sensor ambiental BME280 o DHT22","partial","DHT11 en su lugar"],
+["REQ-RES-03","Ventilador DC","missing","Sin adquirir"],
+["REQ-RES-04","MOSFET o transistor de potencia","missing","Sin adquirir"],
+["REQ-RES-05","Diodo 1N4007","missing","Sin adquirir"],
+["REQ-RES-06","Lector RFID RC522","done","En uso"],
+["REQ-RES-07","Servomotor SG90","done","En uso"],
+["REQ-RES-08","LED RGB con resistencias","missing","Solo LEDs discretos verde y rojo"],
+["REQ-RES-09","Insumos de PCB","missing","Sin adquirir"],
+["REQ-RES-10","Declarar componentes sustituidos con justificación","missing","El DHT11 no está justificado en ningún documento"],
+["REQ-RES-11","Python 3","done","main.py en Python 3"],
+["REQ-RES-12","bcrypt o argon2-cffi","done","bcrypt instalado y en uso"],
+["REQ-RES-13","pyotp para TOTP","missing","No instalado"],
+["REQ-RES-14","Conector mariadb","missing","Usa mysql-connector-python"],
+["REQ-RES-15","pyserial","done","En uso"],
+["REQ-RES-16","MariaDB Server","partial","Usan MySQL; la guía pide MariaDB"],
+["REQ-RES-17","KiCad o EasyEDA","missing","Sin usar"],
+["REQ-RES-18","Arduino IDE o PlatformIO","done","Firmware compilado"],
+["REQ-RES-19","requirements.txt con versiones fijadas","missing","El archivo está en UTF-16 con BOM: no se instala"],
+["REQ-RES-20","Servidor principal en nube pública","missing","Sin aprovisionar"],
+["REQ-RES-21","Servidor secundario GNU/Linux","missing","Sin preparar"],
+["REQ-RES-22","FreeRADIUS con módulo SQL","missing","Sin instalar"],
+["REQ-RES-23","OpenSSH","missing","Sin configurar"],
+["REQ-RES-24","AP compatible con 802.1X","missing","Sin confirmar modelo"],
+["REQ-RES-25","AP con soporte 802.1X real","missing","Dependencia externa crítica"],
+["REQ-RES-26","Alternativa hostapd si no hay AP","missing","Sin evaluar"],
+
+/* ---------- PROCESO (22) ---------- */
+["REQ-PRC-01","Definir la arquitectura híbrida","missing","Sin diagrama de despliegue"],
+["REQ-PRC-02","Diagramas esquemáticos en EDA","missing","Nada"],
+["REQ-PRC-03","Ruteo de la placa PCB","missing","Nada"],
+["REQ-PRC-04","Modelo relacional normalizado","missing","Sin DDL"],
+["REQ-PRC-05","Fabricar, perforar, montar y soldar","missing","Nada"],
+["REQ-PRC-06","Pruebas unitarias de sensores, PWM y RFID","partial","RFID y sensor probados; PWM no existe"],
+["REQ-PRC-07","Programar el sistema administrativo","partial","Existe main.py de consola, sin interfaz administrativa"],
+["REQ-PRC-08","Hashing seguro de contraseñas","done","bcrypt implementado"],
+["REQ-PRC-09","Módulo 2FA TOTP","missing","Sin implementar"],
+["REQ-PRC-10","Consultas parametrizadas","done","Implementadas en todas las operaciones"],
+["REQ-PRC-11","Middleware de comunicación serial","done","pyserial con lectura por líneas"],
+["REQ-PRC-12","Implementar los logs","missing","Solo print()"],
+["REQ-PRC-13","Configurar servidores GNU/Linux","missing","Sin configurar"],
+["REQ-PRC-14","Endurecer SSH por llaves","missing","Sin configurar"],
+["REQ-PRC-15","Integrar FreeRADIUS con MariaDB","missing","Sin configurar"],
+["REQ-PRC-16","Desplegar el servidor en la nube","missing","Sin desplegar"],
+["REQ-PRC-17","Configurar la replicación al servidor local","missing","Sin configurar"],
+["REQ-PRC-18","Ejecutar la matriz de 12 pruebas","missing","Ninguna ejecutada"],
+["REQ-PRC-19","Simular el fallo del servidor principal","missing","Sin ejecutar"],
+["REQ-PRC-20","Auditar las bitácoras","missing","Sin logs que auditar"],
+["REQ-PRC-21","Consolidar el informe técnico final","missing","Sin redactar"],
+["REQ-PRC-22","Cerrar cada etapa con evidencia fechada","missing","Sin evidencias"],
+
+/* ---------- PRUEBAS (18) ---------- */
+["REQ-PRB-01","Prueba 1: lectura de variables ambientales","partial","Funciona con DHT11, falta calibración y estabilidad demostrada"],
+["REQ-PRB-02","Prueba 2: control proporcional PWM","missing","No existe el control que hay que probar"],
+["REQ-PRB-03","Prueba 3: acceso RFID autorizado y denegado","partial","Funciona, pero falta LED azul y log persistente"],
+["REQ-PRB-04","Prueba 4: validación 2FA TOTP","missing","No hay aplicación con 2FA"],
+["REQ-PRB-05","Prueba 5: autenticación de usuarios y RBAC","missing","No hay login de aplicación ni RBAC"],
+["REQ-PRB-06","Prueba 6: consultas SQL parametrizadas","missing","El código es correcto, pero la prueba no se ha ejecutado"],
+["REQ-PRB-07","Prueba 7: acceso SSH por llaves","missing","Sin configurar"],
+["REQ-PRB-08","Prueba 8: autenticación RADIUS 802.1X","missing","Depende del AP"],
+["REQ-PRB-09","Prueba 9: restricción de red de invitados","missing","Depende de la prueba 8"],
+["REQ-PRB-10","Prueba 10: caída del servidor y contingencia","missing","Sin servidor en nube"],
+["REQ-PRB-11","Prueba 11: disponibilidad bajo carga","missing","No hay servicio que probar"],
+["REQ-PRB-12","Prueba 12: generación y análisis de logs","missing","No hay logs"],
+["REQ-PRB-13","Cobertura completa de las 12 pruebas","missing","0 de 12 ejecutadas"],
+["REQ-PRB-14","Ficha por prueba con objetivo, fecha y resultado","missing","Solo existe la plantilla vacía"],
+["REQ-PRB-15","Evidencias reproducibles con comando o pasos","missing","Sin evidencias"],
+["REQ-PRB-16","Pruebas de seguridad en entorno autorizado","missing","Sin protocolo"],
+["REQ-PRB-17","Tabla resumen de resultados con acción correctiva","missing","Sin crear"],
+["REQ-PRB-18","Capturas fechadas y legibles","missing","Sin capturas"],
+
+/* ---------- ENTREGABLES (20) ---------- */
+["REQ-DOC-01","Prototipo físico estructurado, identificado y cableado","partial","Existe el montaje en protoboard, sin PCB ni etiquetado"],
+["REQ-DOC-02","Informe técnico con 8 apartados mínimos","missing","Sin redactar"],
+["REQ-DOC-03","Mediciones y análisis de resultados en el informe","missing","Sin mediciones"],
+["REQ-DOC-04","Repositorio estructurado con firmware, Python, SQL y config","partial","Estructura de carpetas creada, contenido vacío"],
+["REQ-DOC-05","Repositorio sin secretos expuestos","partial","Hay .gitignore, pero el .env con contraseñas viaja en el ZIP"],
+["REQ-DOC-06","README con arquitectura, instalación y ejecución","missing","Sin redactar"],
+["REQ-DOC-07","Portafolio con capturas, logs y demo en vivo","missing","Sin armar"],
+["REQ-DOC-08","Logs anonimizados de la matriz de pruebas","missing","Sin logs"],
+["REQ-DOC-09","Bibliografía mínima citada","missing","Sin citar"],
+["REQ-DOC-10","Entrega el 14 de septiembre de 2026","missing","Fecha fija"],
+["REQ-DOC-11","Diagrama de arquitectura híbrida en el informe","missing","Sin diagrama"],
+["REQ-DOC-12","DER normalizado y diccionario de datos","missing","Sin DDL"],
+["REQ-DOC-13","Configuración de servicios con valores aplicados","missing","Sin documentar"],
+["REQ-DOC-14","Plan de contingencia con runbook y RTO/RPO","missing","Sin redactar"],
+["REQ-DOC-15","Análisis de resultados de las 12 pruebas","missing","Sin pruebas"],
+["REQ-DOC-16","Portafolio organizado por número de prueba","missing","Sin armar"],
+["REQ-DOC-17","schema.sql y grants.sql en el repositorio","missing","No existen"],
+["REQ-DOC-18","Firmware comentado con pines y lógica de control","partial","Comentado, pero sin la lógica de control PWM"],
+["REQ-DOC-19","Configuraciones sanitizadas de sshd, radiusd y clients","missing","No existen"],
+["REQ-DOC-20",".gitignore que excluya .env, llaves y dumps","done","Creado con las reglas necesarias"],
+
+/* ---------- NO FUNCIONALES (33) ---------- */
+["REQ-NFR-01","Ningún secreto en logs, repositorio ni informe","missing","El .env con DB_PASSWORD viaja dentro del ZIP"],
+["REQ-NFR-02","Credenciales con hash adaptativo y cifrado en reposo","partial","bcrypt sí; credenciales de BD en claro"],
+["REQ-NFR-03","Todo acceso administrativo trazable","missing","Sin auditoría de administración"],
+["REQ-NFR-04","Superficie de ataque mínima","missing","MySQL con puerto abierto a internet"],
+["REQ-NFR-05","Defensa en profundidad entre capas","missing","Sin segmentación"],
+["REQ-NFR-06","Sobrevivir a la caída del servidor principal","missing","Sin réplica"],
+["REQ-NFR-07","RTO y RPO declarados y medidos","missing","Sin definir"],
+["REQ-NFR-08","Monitoreo de la réplica con alerta","missing","Sin implementar"],
+["REQ-NFR-09","Respaldo restaurable con prueba documentada","missing","Sin implementar"],
+["REQ-NFR-10","Sostener peticiones concurrentes con umbral declarado","missing","Sin probar"],
+["REQ-NFR-11","Latencia en percentiles p50, p95 y p99","missing","Sin medir"],
+["REQ-NFR-12","Adquisición ambiental continua sin bloquear el lazo","partial","Cada 2 s, pero el lazo se bloquea al leer serial"],
+["REQ-NFR-13","Lazo de control PWM sin retardos por I/O bloqueante","missing","readStringUntil bloquea hasta 1000 ms"],
+["REQ-NFR-14","Cableado ordenado con canalización diferenciada","missing","Sin ejecutar"],
+["REQ-NFR-15","Etiquetado visible de cables y bloques","missing","Sin ejecutar"],
+["REQ-NFR-16","Accesibilidad de componentes para reemplazo","missing","Sin ejecutar"],
+["REQ-NFR-17","Seguridad eléctrica: aislamiento y protección","missing","Sin ejecutar"],
+["REQ-NFR-18","Facilidad de mantenimiento técnico","missing","Sin ejecutar"],
+["REQ-NFR-19","Código organizado en módulos","missing","main.py monolítico de 689 líneas"],
+["REQ-NFR-20","Operar usuarios, roles y tarjetas sin tocar SQL","missing","Todo se hace por SQL manual"],
+["REQ-NFR-21","Estados legibles a simple vista","partial","LED verde y rojo; falta azul y alerta"],
+["REQ-NFR-22","Mensajes de error sin detalles internos","missing","Se imprime el error completo de MySQL"],
+["REQ-NFR-23","Hardware se comunica por serial o web local","done","pyserial, sin acceso directo a la base"],
+["REQ-NFR-24","FreeRADIUS consume la misma base que la aplicación","missing","Sin RADIUS"],
+["REQ-NFR-25","Replicación por protocolo nativo de MariaDB","missing","Sin replicación"],
+["REQ-NFR-26","Cada requisito rastreable a prueba y rúbrica","done","Documento de 323 requisitos con trazabilidad completa"],
+["REQ-NFR-27","Cada etapa cierra con evidencia fechada","missing","Sin evidencias"],
+["REQ-NFR-28","El informe declara sustituciones y justificaciones","missing","El DHT11 no está justificado"],
+["REQ-NFR-29","Encendido y apagado seguros","missing","Sin protocolo"],
+["REQ-NFR-30","Estado de energía y comunicaciones visible","missing","Sin indicadores"],
+["REQ-NFR-31","Recuperación automática tras corte de energía","missing","Sin implementar"],
+["REQ-NFR-32","Watchdog en el firmware","missing","Cero ocurrencias de watchdog"],
+["REQ-NFR-33","Reintento ante pérdida de conexión a la base","partial","conexion.reconnect() existe, pero sin try/except"]
+];
+
+/* ---------- RÚBRICA ---------- */
+const RUBRIC = [
+["2,0","Adquisición de variables ambientales con sensores","REQ-ELE-01, 02, 03, 08","partial","Funciona con DHT11; falta calibración y estabilidad demostrada"],
+["2,0","Procesamiento de variables y control proporcional por PWM","REQ-ELE-04, 05, 06, 07, 09, 10","missing","No existe el control PWM ni la etapa de potencia"],
+["2,5","Control de acceso RFID, servomotor y señalización RGB","REQ-ELE-12 a 19","partial","RFID y servo funcionan; faltan 2 de los 4 estados del LED"],
+["1,5","Diseño esquemático, distribución y diseño PCB","REQ-ELE-22, 23, 24","missing","Sin esquemático ni DRC"],
+["2,5","Fabricación, montaje y funcionamiento de PCB","REQ-ELE-25 a 29","missing","Sin PCB fabricada"],
+["2,5","Integración funcional, pruebas y validación","REQ-ELE-30, ARQ-05, 06, 07","missing","Falta el subsistema ambiental completo"],
+["2,0","Documentación técnica, diagramas y evidencias","REQ-DOC-02, 03","missing","Sin informe"],
+["2,5","Autenticación 1FA/2FA y administración de usuarios","REQ-SEG-01 a 15","partial","1FA y bcrypt sí; 2FA TOTP no existe"],
+["2,5","Protección MariaDB, contraseñas y prevención de SQLi","REQ-SEG-06, 07, 16 a 24","partial","Parametrización y bcrypt sí; menor privilegio y hardening no"],
+["1,5","Administración segura de servidores mediante SSH y llaves","REQ-SEG-25 a 32","missing","Sin configurar"],
+["2,0","Configuración FreeRADIUS y control de acceso inalámbrico","REQ-SEG-33 a 40","missing","Sin instalar"],
+["3,0","Disponibilidad, replicación y contingencia","REQ-SEG-41 a 49","missing","Sin replicación ni conmutación"],
+["1,0","Pruebas controladas de disponibilidad y concurrencia","REQ-SEG-50 a 55","missing","Sin ejecutar"],
+["2,5","Auditoría de eventos mediante logs y análisis de incidentes","REQ-SEG-56 a 62","missing","Todo por print(), sin logs estructurados"]
+];
+
+/* ---------- PRUEBAS ---------- */
+const TESTS = [
+[1,"Lectura de variables ambientales","Salida serial con valores coherentes","Nada","partial","Funciona con DHT11"],
+[2,"Control proporcional de ventilador (PWM)","Variación de RPM y oscilograma registrado","Falta el control","missing",""],
+[3,"Acceso RFID autorizado y denegado","Giro del servo, cambio de color y log","Falta LED azul","partial","Funciona el flujo"],
+[4,"Validación de 2FA (TOTP)","Token válido aceptado y expirado rechazado","Falta la app","missing",""],
+[5,"Autenticación de usuarios y RBAC","Acceso al panel según rol","Falta login de app","missing",""],
+[6,"Consultas SQL parametrizadas","Payload tratado como dato literal","Sin ejecutar","missing","El código es correcto"],
+[7,"Acceso SSH por llaves","Sesión por llave y Permission denied","Sin configurar","missing",""],
+[8,"Autenticación Wi-Fi RADIUS 802.1X","Access-Accept en freeradius -X","Falta AP compatible","missing",""],
+[9,"Restricción de red de invitados","Tráfico bloqueado por firewall o VLAN","Depende de la 8","missing",""],
+[10,"Caída del servidor y contingencia","Continuidad con datos actualizados y RTO/RPO","Falta servidor en nube","missing",""],
+[11,"Prueba controlada de disponibilidad","Latencia, tasa de éxito y tiempos","No hay servicio","missing",""],
+[12,"Generación y análisis de logs","Trazas sin contraseñas ni semillas","No hay logs","missing",""]
+];
+
+/* ---------- RIESGOS ---------- */
+const RISKS = [
+["bad","Credenciales de base de datos expuestas","MySQL público en 203.0.113.10 con usuario y contraseña triviales, y el .env viaja dentro del ZIP entregable. Cualquiera con el archivo entra a la base.","Cambiar la contraseña hoy, cerrar el puerto 3306 y sacar el .env del repositorio."],
+["bad","Sin 2FA TOTP","El campo autenticacion se inserta fijo como '1FA'. Son 2,5 puntos de la rúbrica y el corazón del bloque A.","Implementar pyotp con enrolamiento, QR, validación y anti-replay."],
+["bad","Sin RBAC","ROL_USUARIO = 3 hardcodeado. No hay una sola verificación de permisos en 689 líneas.","Tabla de permisos y decorador de autorización por rol."],
+["bad","Sin integridad de trama serial","Un ACCESS,1 inyectado por ruido en el cable abre la puerta del rack. Es el fallo de seguridad física más grave.","Checksum XOR y token compartido entre firmware y aplicación."],
+["warn","requirements.txt corrupto","Está en UTF-16 LE con BOM, típico de PowerShell. No se instala en ninguna máquina.","Reescribir en UTF-8 con el conector mariadb."],
+["warn","MODO_REGISTRO activo","Con MODO_REGISTRO=1 el sistema no valida accesos, solo registra tarjetas. La prueba 3 falla.","Poner MODO_REGISTRO=0 antes de la demostración."],
+["warn","String en el lazo del firmware","La concatenación de String fragmenta el heap del AVR y cuelga el MEGA tras horas de operación.","Usar buffers char[] estáticos."],
+["warn","readStringUntil bloquea el lazo","Timeout de 1000 ms por defecto: retrasa el cierre de puerta y la lectura del sensor.","Lectura no bloqueante carácter a carácter."]
+];
+
+/* ---------- BLOQUEOS ---------- */
+const BLOCKS = [
+["AP sin soporte 802.1X","2,0 pts + pruebas 8 y 9","hostapd + wpa_supplicant en un equipo GNU/Linux"],
+["Sin cuenta ni instancia en nube","3,0 pts + prueba 10","VPS gratuito o máquina virtual simulando la nube"],
+["Sin insumos de PCB","2,5 pts","Presupuesto para manufactura profesional"],
+["Sin osciloscopio","Evidencia de la prueba 2","Analizador lógico barato o captura de duty por software"],
+["Sin tarjetas RFID de repuesto","Prueba 3","Comprar llaveros MIFARE 13,56 MHz"],
+["Sin schema.sql entregado","Auditoría del modelo","Pedir el DDL de la base seguridad"]
+];
+
+/* ---------- PLAN ---------- */
+const PLAN = [
+["Día 1","Mar 29 · Desbloquear",["Cambiar la contraseña de MySQL y cerrar el puerto 3306","Comprar MOSFET IRLZ44N, 1N4007, LED RGB y ventilador DC","Confirmar si el AP del laboratorio soporta 802.1X","Firmware: control PWM proporcional y LED RGB de 4 estados"]],
+["Día 2","Mié 30 · PCB",["Esquemático en KiCad con DRC verificado","Ruteo y envío a fabricación (o fabricación propia)","Si no llega a tiempo: documentar el diseño y presentar en protoboard"]],
+["Día 3","Jue 31 · Aplicación",["2FA TOTP con pyotp y QR de enrolamiento","RBAC con verificación real de permisos","Política de bloqueo por intentos fallidos","Logging estructurado JSON sin secretos"]],
+["Día 4","Vie 1 · Infraestructura",["SSH por llaves con password deshabilitado","Firewall y fail2ban","FreeRADIUS con MariaDB y 802.1X"]],
+["Día 5","Sáb 2 · Alta disponibilidad",["Replicación nube a local","Runbook de contingencia","Medición de RTO y RPO","Ejecutar las 12 pruebas con ficha"]],
+["Día 6","Dom 3 · Cierre",["Informe técnico con los 8 apartados","Portafolio por número de prueba","Ensayo de la demostración en vivo","Congelar alcance: nada nuevo después de esta fecha"]]
+];
+
+/* ---------- PENDIENTE ---------- */
+const SCOPE = [
+["ok","Entra seguro","Recuperable en 6 días",[
+  "Firmware con PWM proporcional y LED RGB de 4 estados — <b>2,0 + 2,5 pts</b>",
+  "2FA TOTP con pyotp — <b>2,5 pts</b>",
+  "RBAC y política de bloqueo — dentro de los 2,5 pts de identidades",
+  "Logging estructurado JSON sin secretos — <b>2,5 pts</b>",
+  "SSH por llaves, firewall y fail2ban — <b>1,5 pts</b>",
+  "Esquemático y DRC en KiCad — <b>1,5 pts</b>",
+  "Las 12 fichas de prueba con capturas — sostiene todo lo anterior"
+]],
+["warn","Entra con riesgo","Depende de terceros",[
+  "FreeRADIUS con MariaDB — <b>2,0 pts</b>, pero necesita AP compatible",
+  "Replicación nube a local — <b>3,0 pts</b>, el criterio más pesado",
+  "PCB fabricada y soldada — <b>2,5 pts</b>, depende del taller",
+  "Pruebas de carga — <b>1,0 pt</b>, requiere servicio estable primero"
+]],
+["bad","No entra","Asumir la pérdida",[
+  "Informe técnico completo con los 8 apartados — entregar versión reducida",
+  "Portafolio con evidencias de las 12 pruebas — solo las que se ejecuten",
+  "Conmutación ante fallos demostrada — sin réplica no hay qué demostrar",
+  "Aislamiento de VLAN de invitados — depende de RADIUS",
+  "Mejoras opcionales: teclado, OLED, sensor de puerta"
+]]
+];
+
+const PENDING = [
+"<b>schema.sql</b> de la base <code>seguridad</code>: el código usa usuarios, tarjetas_rfid, eventos_acceso, intentos_login y lecturas_sensor, pero no enviaron el DDL.",
+"<b>Fotos del prototipo físico</b>: cableado actual y estado de la PCB si ya existe.",
+"<b>SHOW SLAVE STATUS</b> si ya intentaron configurar replicación.",
+"<b>Salida de freeradius -X</b> si ya intentaron levantar RADIUS.",
+"<b>Modelo exacto del AP</b> del laboratorio: define si hay plan B con hostapd.",
+"<b>Confirmación de que cambiaron la contraseña de MySQL</b>: <usuario>/<contraseña> en un servidor público es una brecha abierta."
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const BADGE = {done:["ok","Hecho"],partial:["warn","Parcial"],missing:["bad","Falta"]};
+const badge = s => `<span class="b ${BADGE[s][0]}">${BADGE[s][1]}</span>`;
+
+const counts = {done:0,partial:0,missing:0};
+REQ.forEach(r=>counts[r[2]]++);
+const total = REQ.length;
+const pct = n => (n/total*100).toFixed(1);
+
+/* KPIs */
+document.getElementById('kpis').innerHTML = `
+<div class="glass kpi"><div class="lbl">Requisitos totales</div><div class="val">${total}<small> + 79 doc.</small></div><div class="note">244 de implementación</div></div>
+<div class="glass kpi ok"><div class="lbl">Implementado</div><div class="val">${counts.done}<small> · ${pct(counts.done)} %</small></div><div class="note">Verificado en código</div></div>
+<div class="glass kpi warn"><div class="lbl">Parcial</div><div class="val">${counts.partial}<small> · ${pct(counts.partial)} %</small></div><div class="note">No alcanza la rúbrica</div></div>
+<div class="glass kpi bad"><div class="lbl">Faltante</div><div class="val">${counts.missing}<small> · ${pct(counts.missing)} %</small></div><div class="note">Sin iniciar</div></div>
+<div class="glass kpi bad"><div class="lbl">Pruebas ejecutadas</div><div class="val">0<small> / 12</small></div><div class="note">Ninguna con evidencia</div></div>
+<div class="glass kpi bad"><div class="lbl">Puntaje en riesgo</div><div class="val">21<small> / 30</small></div><div class="note">70 % de la nota</div></div>
+`;
+
+/* Progreso por bloque */
+const BLOCKS_DEF = [
+["Electrónica I","REQ-ELE"],["Seguridad Informática","REQ-SEG"],["Articulación","REQ-INT"],
+["Arquitectura","REQ-ARQ"],["Stack","REQ-RES"],["Proceso","REQ-PRC"],
+["Pruebas","REQ-PRB"],["Entregables","REQ-DOC"],["No funcionales","REQ-NFR"]
+];
+document.getElementById('prog').innerHTML = BLOCKS_DEF.map(([name,pre])=>{
+  const rs = REQ.filter(r=>r[0].startsWith(pre));
+  const d = rs.filter(r=>r[2]==='done').length;
+  const p = rs.filter(r=>r[2]==='partial').length;
+  const m = rs.length-d-p;
+  const wd = d/rs.length*100, wp = p/rs.length*100;
+  return `<div class="prow">
+    <div class="pname"><b>${name}</b></div>
+    <div class="bar"><i class="b-ok" style="width:${wd}%"></i><i class="b-warn" style="width:${wp}%"></i></div>
+    <div class="pnum"><b>${d}</b>/${rs.length} · ${(d/rs.length*100).toFixed(0)}%</div>
+  </div>`;
+}).join('');
+
+/* Tablas */
+const row = (r, evIdx) => `<tr>
+  <td class="id">${r[0]}</td>
+  <td>${r[1]}</td>
+  <td class="ev">${r[3]}</td>
+  <td>${badge(r[2])}</td>
+</tr>`;
+
+document.getElementById('tb-done').innerHTML = REQ.filter(r=>r[2]==='done').map(r=>row(r)).join('');
+document.getElementById('tb-partial').innerHTML = REQ.filter(r=>r[2]==='partial').map(r=>row(r)).join('');
+
+/* Faltantes con filtro */
+const missing = REQ.filter(r=>r[2]==='missing');
+const renderMissing = pre => {
+  const list = pre==='ALL' ? missing : missing.filter(r=>r[0].startsWith(pre));
+  document.getElementById('tb-missing').innerHTML = list.map(r=>row(r)).join('');
+};
+document.getElementById('filters').innerHTML =
+  [['ALL','Todos'],['REQ-ELE','Electrónica'],['REQ-SEG','Seguridad'],['REQ-INT','Articulación'],
+   ['REQ-ARQ','Arquitectura'],['REQ-RES','Stack'],['REQ-PRC','Proceso'],
+   ['REQ-PRB','Pruebas'],['REQ-DOC','Entregables'],['REQ-NFR','No funcionales']]
+  .map(([k,l],i)=>`<button class="fbtn${i===0?' active':''}" data-k="${k}">${l}</button>`).join('');
+document.querySelectorAll('.fbtn').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderMissing(b.dataset.k);
+  };
+});
+renderMissing('ALL');
+
+/* Rúbrica */
+document.getElementById('tb-rubric').innerHTML = RUBRIC.map(r=>`<tr>
+  <td style="font-variant-numeric:tabular-nums;font-weight:600">${r[0]}</td>
+  <td>${r[1]}<div class="ev" style="margin-top:3px">${r[4]}</div></td>
+  <td class="id" style="white-space:normal">${r[2]}</td>
+  <td>${badge(r[3])}</td>
+</tr>`).join('');
+
+/* Pruebas */
+document.getElementById('tb-tests').innerHTML = TESTS.map(t=>`<tr>
+  <td style="font-variant-numeric:tabular-nums;color:var(--txt-3)">${t[0]}</td>
+  <td>${t[1]}${t[5]?`<div class="ev" style="margin-top:3px">${t[5]}</div>`:''}</td>
+  <td class="ev">${t[2]}</td>
+  <td class="ev">${t[3]}</td>
+  <td>${badge(t[4])}</td>
+</tr>`).join('');
+
+/* Riesgos */
+document.getElementById('risks').innerHTML = RISKS.map(r=>`
+<div class="glass card" style="border-left:2px solid var(--${r[0]==='bad'?'bad':'warn'})">
+  <h3><span class="b ${r[0]}">${r[0]==='bad'?'Crítico':'Atención'}</span> ${r[1]}</h3>
+  <p style="font-size:12.5px;color:var(--txt-2);margin:10px 0 12px">${r[2]}</p>
+  <p style="font-size:12px;color:var(--txt-3);border-top:1px solid rgba(255,255,255,.06);padding-top:10px">
+    <b style="color:var(--ok)">Corrección:</b> ${r[3]}</p>
+</div>`).join('');
+
+/* Bloqueos */
+document.getElementById('tb-blocks').innerHTML = BLOCKS.map(b=>`<tr>
+  <td>${b[0]}</td><td class="ev">${b[1]}</td><td class="ev">${b[2]}</td>
+</tr>`).join('');
+
+/* Plan */
+document.getElementById('plan').innerHTML = PLAN.map(p=>`
+<div class="glass card">
+  <h3>${p[0]} <span style="font-weight:400;color:var(--txt-3);font-size:12px">· ${p[1]}</span></h3>
+  <ul style="margin-top:12px">${p[2].map(x=>`<li>${x}</li>`).join('')}</ul>
+</div>`).join('');
+
+/* Recorte de alcance */
+document.getElementById('scope').innerHTML = SCOPE.map(function(g){
+  var color = g[0] === 'ok' ? 'ok' : (g[0] === 'warn' ? 'warn' : 'bad');
+  var items = g[3].map(function(x){ return '<li>' + x + '</li>'; }).join('');
+  return '<div class="glass card" style="border-left:2px solid var(--' + color + ')">' +
+    '<h3><span class="b ' + g[0] + '">' + g[1] + '</span></h3>' +
+    '<div class="csub">' + g[2] + '</div>' +
+    '<ul>' + items + '</ul>' +
+  '</div>';
+}).join('');
+
+/* Pendiente */
+document.getElementById('pending').innerHTML = PENDING.map(p=>`<li>${p}</li>`).join('');
+</script>
+</body>
+</html>

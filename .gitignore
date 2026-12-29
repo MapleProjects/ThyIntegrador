@@ -1,0 +1,58 @@
+# .gitignore — ThyIntegrador
+# Regla del proyecto: NUNCA subir secretos (REQ-DOC-05, REQ-NFR-01)
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets.h
+secrets.py
+credentials.json
+
+# Dumps y respaldos de base de datos
+*.sql.gz
+*.dump
+*.bak
+backup/
+dumps/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Arduino / PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+*.hex
+*.elf
+*.bin
+
+# KiCad / EDA
+*.kicad_prl
+*-backups/
+*.bak
+*.lck
+fp-info-cache
+_autosave-*
+
+# Evidencias pesadas (se entregan aparte, no en git)
+evidencias/capturas/*.mp4
+evidencias/capturas/*.zip
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
+*~

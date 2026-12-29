@@ -1,0 +1,39 @@
+
+# ==================================
+# CONFIGURACION MYSQL
+# ==================================
+
+DB_HOST=203.0.113.10
+DB_USER=<usuario>
+DB_PASSWORD=<contraseña>
+DB_NAME=seguridad
+DB_PORT=3306
+
+# ==================================
+# CONFIGURACION ARDUINO
+# ==================================
+
+PUERTO=COM5
+BAUDIOS=9600
+
+# ==================================
+# IDENTIFICACION DEL DISPOSITIVO
+# ==================================
+
+DISPOSITIVO_ID=1
+DB_HOST=203.0.113.10
+DB_USER=<usuario>
+DB_PASSWORD=<contraseña>
+DB_NAME=seguridad
+DB_PORT=3306
+
+PUERTO=COM5
+BAUDIOS=9600
+
+USUARIO_PRUEBA=prueba
+EMAIL_PRUEBA=prueba@seguridad.com
+PASSWORD_PRUEBA=<contraseña_de_prueba>
+
+# 1 = registrar tarjeta nueva
+# 0 = validar tarjetas registradas
+MODO_REGISTRO=1

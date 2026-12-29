@@ -1,0 +1,10 @@
+# ThyIntegrador — dependencias de la aplicación administrativa
+# Python 3.10+
+
+mariadb>=1.1.10
+argon2-cffi>=23.1.0
+bcrypt>=4.1.0
+pyotp>=2.9.0
+pyserial>=3.5
+qrcode>=7.4.2
+python-dotenv>=1.0.0
