@@ -228,8 +228,8 @@ footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--stroke);
     <span class="chip">Carrera <b>Administración de Infraestructura y Plataformas Tecnológicas</b></span>
     <span class="chip">Sede <b>Campus Balzay</b></span>
     <span class="chip">Periodo <b>Sep 2026 – Feb 2027</b></span>
-    <span class="chip">Quedan <b>6 días</b></span>
-    <span class="chip">Entrega <b>lun 4 ene 2027</b></span>
+    <span class="chip">Inicio <b>mié 30 dic</b></span>
+    <span class="chip">Entrega <b>lun 4 ene · mañana</b></span>
     <span class="chip">Puntaje <b>15 + 15 pts</b></span>
   </div>
 </header>
@@ -237,15 +237,15 @@ footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--stroke);
 <div class="glass countdown" id="countdown">
   <div class="cd-left">
     <div class="cd-label">Entrega</div>
-    <div class="cd-date">Lunes 4 de enero de 2027</div>
+    <div class="cd-date">Lunes 4 de enero de 2027, por la mañana</div>
   </div>
   <div class="cd-mid">
-    <div class="cd-days"><span id="cd-num">6</span><small>días</small></div>
-    <div class="cd-sub">desde el martes 29 de diciembre de 2026</div>
+    <div class="cd-days"><span id="cd-num">5</span><small>días</small></div>
+    <div class="cd-sub">del miércoles 30 de diciembre al lunes 4 de enero</div>
   </div>
   <div class="cd-right">
     <div class="cd-warn">Alcance recortado</div>
-    <div class="cd-note">En 6 días no entra todo. El plan de abajo prioriza por puntos recuperables.</div>
+    <div class="cd-note">Cinco días completos más la mañana del lunes. El plan de abajo prioriza por puntos recuperables.</div>
   </div>
 </div>
 
@@ -409,7 +409,7 @@ footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--stroke);
   <div class="sec-head">
     <span class="num">09</span>
     <h2>Plan de cierre</h2>
-    <span class="desc">6 días hacia el lunes 4 de enero</span>
+    <span class="desc">Mié 30 dic → lun 4 ene, mañana</span>
   </div>
   <div class="grid" id="plan"></div>
 </section>
@@ -418,7 +418,7 @@ footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--stroke);
 <section>
   <div class="sec-head">
     <span class="num">10</span>
-    <h2>Qué entra y qué no en 6 días</h2>
+    <h2>Qué entra y qué no en 5 días</h2>
     <span class="desc">Decisión de alcance, no de esfuerzo</span>
   </div>
   <div class="grid" id="scope"></div>
@@ -796,17 +796,17 @@ const BLOCKS = [
 
 /* ---------- PLAN ---------- */
 const PLAN = [
-["Día 1","Mar 29 · Desbloquear",["Cambiar la contraseña de MySQL y cerrar el puerto 3306","Comprar MOSFET IRLZ44N, 1N4007, LED RGB y ventilador DC","Confirmar si el AP del laboratorio soporta 802.1X","Firmware: control PWM proporcional y LED RGB de 4 estados"]],
-["Día 2","Mié 30 · PCB",["Esquemático en KiCad con DRC verificado","Ruteo y envío a fabricación (o fabricación propia)","Si no llega a tiempo: documentar el diseño y presentar en protoboard"]],
-["Día 3","Jue 31 · Aplicación",["2FA TOTP con pyotp y QR de enrolamiento","RBAC con verificación real de permisos","Política de bloqueo por intentos fallidos","Logging estructurado JSON sin secretos"]],
-["Día 4","Vie 1 · Infraestructura",["SSH por llaves con password deshabilitado","Firewall y fail2ban","FreeRADIUS con MariaDB y 802.1X"]],
-["Día 5","Sáb 2 · Alta disponibilidad",["Replicación nube a local","Runbook de contingencia","Medición de RTO y RPO","Ejecutar las 12 pruebas con ficha"]],
-["Día 6","Dom 3 · Cierre",["Informe técnico con los 8 apartados","Portafolio por número de prueba","Ensayo de la demostración en vivo","Congelar alcance: nada nuevo después de esta fecha"]]
+["Día 1","Mié 30 · Desbloquear",["Cambiar la contraseña de MySQL y cerrar el puerto 3306","Comprar MOSFET IRLZ44N, 1N4007, LED RGB y ventilador DC","Confirmar si el AP del laboratorio soporta 802.1X","Firmware: control PWM proporcional y LED RGB de 4 estados"]],
+["Día 2","Jue 31 · PCB",["Esquemático en KiCad con DRC verificado","Ruteo y envío a fabricación (o fabricación propia)","Si no llega a tiempo: documentar el diseño y presentar en protoboard"]],
+["Día 3","Vie 1 · Aplicación",["2FA TOTP con pyotp y QR de enrolamiento","RBAC con verificación real de permisos","Política de bloqueo por intentos fallidos","Logging estructurado JSON sin secretos"]],
+["Día 4","Sáb 2 · Infraestructura",["SSH por llaves con password deshabilitado","Firewall y fail2ban","FreeRADIUS con MariaDB y 802.1X","Replicación nube a local y runbook de contingencia"]],
+["Día 5","Dom 3 · Pruebas",["Ejecutar las 12 pruebas con ficha","Capturas y logs anonimizados","Medición de RTO y RPO"]],
+["Mañana","Lun 4 · Cierre",["Informe técnico con los 8 apartados","Portafolio por número de prueba","Ensayo de la demostración en vivo","Congelar alcance: nada nuevo después de esta fecha"]]
 ];
 
 /* ---------- PENDIENTE ---------- */
 const SCOPE = [
-["ok","Entra seguro","Recuperable en 6 días",[
+["ok","Entra seguro","Recuperable en 5 días",[
   "Firmware con PWM proporcional y LED RGB de 4 estados — <b>2,0 + 2,5 pts</b>",
   "2FA TOTP con pyotp — <b>2,5 pts</b>",
   "RBAC y política de bloqueo — dentro de los 2,5 pts de identidades",
