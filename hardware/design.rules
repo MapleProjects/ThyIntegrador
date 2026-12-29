@@ -1,0 +1,6 @@
+(string_quote ")
+(rule
+ (width 40)
+ (clearance 30)
+ (via 60)
+)

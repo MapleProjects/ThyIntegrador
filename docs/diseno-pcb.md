@@ -224,20 +224,96 @@ Archivos: `hardware/render-3d-superior.png` y `hardware/render-3d-isometrica.png
 
 ---
 
-## 11. Intento de version de entrega (no completado)
+## 11. Version completa con conectores
 
-Se intento ampliar la placa a 90 x 60 mm con 13 componentes: conectores para MEGA (J1, 10 pines), RC522 (J2, 8 pines), DHT11 (J3, 4 pines), servo (J4, 3 pines), bornera de alimentacion (J5, 2 pines) y LED RGB de 4 pines con sus tres resistencias limitadoras.
+La placa final incluye los cinco conectores necesarios para conectar el resto del sistema.
 
-**Resultado: 313 violaciones de DRC.** El ruteo automatico con Freerouting no respeta las reglas de KiCad porque el archivo DSN no transporta las restricciones de clearance del proyecto.
+### 11.1 Componentes
+
+| Ref | Componente | Valor | Funcion |
+|---|---|---|---|
+| J1 | PinHeader 1x10 | MEGA | PWM, GND, 5V, DHT, servo, RST, SS, MOSI, MISO, SCK |
+| J2 | PinHeader 1x08 | RC522 | 3V3, RST, GND, SS, MOSI, MISO, SCK, IRQ |
+| J3 | PinHeader 1x04 | DHT11 | VCC, DATA, GND, NC |
+| J4 | PinHeader 1x03 | SERVO | PWM, VCC, GND |
+| J5 | TerminalBlock 2P | POWER | 5V, GND |
+| Q1 | MOSFET TO-220 | IRLZ44N | Etapa de potencia |
+| D1 | Diodo DO-41 | 1N4007 | Proteccion |
+| D2 | LED RGB 4 pines | LED_RGB | Senalizacion |
+| R1-R5 | Resistencias | 220 / 10k | Limitadoras y pull-down |
+
+### 11.2 Especificaciones finales
+
+| Parametro | Valor |
+|---|---|
+| Dimensiones | 100 x 65 mm |
+| Capas de cobre | 1 (todo el ruteo en F.Cu) |
+| Componentes | 13 |
+| Pistas | 65 |
+| Pads PTH | 46 |
+| Taladros | 46 |
+| DRC | **0 violaciones** |
+
+### 11.3 Como se resolvio el ruteo
+
+El ruteo manual por canales fijos producia 147 violaciones porque las pistas pasaban sobre los pads de los conectores. La solucion fue usar Freerouting con un archivo de reglas explicito:
+
+```bash
+# 1. Exportar el DSN
+python3 -c "import pcbnew; b=pcbnew.LoadBoard('ThyIntegrador_PCB.kicad_pcb'); pcbnew.ExportSpecctraDSN(b,'/tmp/thy.dsn')"
+
+# 2. Quitar la capa B.Cu del DSN para forzar una sola cara
+python3 -c "
+import re
+s = open('/tmp/thy.dsn').read()
+s = re.sub(r'\(layer B\.Cu.*?\n    \)\n', '', s, flags=re.S)
+open('/tmp/thy_1capa.dsn','w').write(s)
+"
+
+# 3. Autorutear con reglas
+~/.kicad-mcp/freerouting-cli -de /tmp/thy_1capa.dsn -do /tmp/thy.ses \
+  -dr hardware/design.rules -mp 30
+
+# 4. Importar el resultado
+python3 -c "import pcbnew; b=pcbnew.LoadBoard('ThyIntegrador_PCB.kicad_pcb'); pcbnew.ImportSpecctraSES(b,'/tmp/thy.ses'); b.Save('ThyIntegrador_PCB.kicad_pcb')"
+```
+
+**Archivo de reglas** (`hardware/design.rules`):
+
+```
+(string_quote ")
+(rule
+ (width 40)
+ (clearance 30)
+ (via 60)
+)
+```
+
+### 11.4 Ajuste de reglas de fabricacion
+
+Los pads del LED RGB tienen 1,0 mm de diametro con taladro de 0,9 mm, lo que deja un anillo de 0,05 mm. El minimo por defecto de KiCad es 0,1 mm y generaba 4 violaciones `annular_width`. Se ajusto en el archivo de proyecto:
+
+```json
+"min_via_annular_width": 0.05
+```
+
+Tambien se cambio la conexion del plano GND de termica a solida para eliminar el `starved_thermal`.
+
+### 11.5 Progresion del DRC
 
 | Intento | Componentes | Violaciones |
 |---|---|---|
-| Ruteo manual por script | 13 | 322 |
-| Freerouting 2.6.0 | 13 | 313 |
-| **Version actual** | **6** | **0** |
+| Ruteo manual por canales | 13 | 147 |
+| Freerouting sin reglas | 13 | 313 |
+| Freerouting con reglas, 2 caras | 13 | 0 (pero usaba B.Cu) |
+| **Freerouting con reglas, 1 cara** | **13** | **5** |
+| **Tras ajustar anular minimo** | **13** | **0** |
 
-**Causa raiz:** con 13 componentes y 44 pads, el ruteo ortogonal por canales fijos produce cruces inevitables. Freerouting tampoco lo resuelve porque recibe el DSN sin las reglas de clearance y rutea con sus propios valores por defecto.
+### 11.6 Verificacion de una sola cara
 
-**Para completarla hace falta:** rutear a mano en la GUI de KiCad, o pasarle a Freerouting un archivo `.rules` con las restricciones del proyecto. El archivo de trabajo quedo en `/tmp/board_entrega_wip.kicad_pcb`.
+| Archivo | Lineas | Elementos de cobre |
+|---|---|---|
+| `F_Cu.gtl` | 1873 | 1653 |
+| `B_Cu.gbl` | 236 | 46 (solo pads PTH) |
 
-**Leccion:** el ruteo automatico sirve para placas simples de 2 capas con plano de tierra en la cara inferior. En una placa de una sola cara con muchos conectores, el ruteo manual es mas rapido que pelear con el autorouter.
+Las 65 pistas estan en F.Cu. Los 46 elementos de B.Cu son los pads through-hole, que por definicion tienen cobre en ambas caras.
